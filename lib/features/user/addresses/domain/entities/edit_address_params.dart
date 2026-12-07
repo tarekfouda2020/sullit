@@ -3,7 +3,7 @@
 class EditAddressParams {
   int id;
   String address;
-  // String postalCode;
+  String? postalCode;
   int? countryId;
   String stateName;
   String cityName;
@@ -19,7 +19,7 @@ class EditAddressParams {
   EditAddressParams(
       {required this.id,
       required this.address,
-      // required this.postalCode,
+      this.postalCode,
       this.countryId,
       required this.stateName,
       required this.cityName,
@@ -34,7 +34,7 @@ class EditAddressParams {
 
   Map<String, dynamic> toJson() => {
         "address": address,
-        // "postal_code": postalCode,
+        if (postalCode?.isNotEmpty ?? false) "postal_code": postalCode,
         if (countryId != null) "country_id": countryId,
         "state_name": stateName,
         "city_name": cityName,

@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ua.suliit.com",
+      "sha256_cert_fingerprints": [
+        "AD:66:BE:52:9A:C0:9D:35:FA:D7:58:14:3E:70:B4:AD:7C:56:EF:92:47:63:D5:0F:05:69:71:D6:9B:CA:89:D4",
+        "C3:A6:2A:34:9F:F2:EE:86:39:8A:B9:8C:85:F6:6D:31:74:95:74:C7:C7:15:18:E0:E6:92:B6:6D:A4:C9:0E:29"
+      ]
+    }
+  }
+]

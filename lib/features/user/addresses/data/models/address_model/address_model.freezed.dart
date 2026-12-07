@@ -54,6 +54,8 @@ mixin _$AddressModel {
   String get cityName => throw _privateConstructorUsedError;
   @JsonKey(name: "selected", defaultValue: false)
   bool? get selected => throw _privateConstructorUsedError;
+  @JsonKey(name: "postal_code")
+  String? get postalCode => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -88,7 +90,8 @@ abstract class $AddressModelCopyWith<$Res> {
       @JsonKey(name: "flat_number") String flatNumber,
       @JsonKey(name: "state_name") String stateName,
       @JsonKey(name: "city_name") String cityName,
-      @JsonKey(name: "selected", defaultValue: false) bool? selected});
+      @JsonKey(name: "selected", defaultValue: false) bool? selected,
+      @JsonKey(name: "postal_code") String? postalCode});
 
   $CountryModelCopyWith<$Res>? get country;
   $StateModelCopyWith<$Res>? get state;
@@ -129,6 +132,7 @@ class _$AddressModelCopyWithImpl<$Res, $Val extends AddressModel>
     Object? stateName = null,
     Object? cityName = null,
     Object? selected = freezed,
+    Object? postalCode = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -215,6 +219,10 @@ class _$AddressModelCopyWithImpl<$Res, $Val extends AddressModel>
           ? _value.selected
           : selected // ignore: cast_nullable_to_non_nullable
               as bool?,
+      postalCode: freezed == postalCode
+          ? _value.postalCode
+          : postalCode // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 
@@ -284,7 +292,8 @@ abstract class _$$_AddressModelCopyWith<$Res>
       @JsonKey(name: "flat_number") String flatNumber,
       @JsonKey(name: "state_name") String stateName,
       @JsonKey(name: "city_name") String cityName,
-      @JsonKey(name: "selected", defaultValue: false) bool? selected});
+      @JsonKey(name: "selected", defaultValue: false) bool? selected,
+      @JsonKey(name: "postal_code") String? postalCode});
 
   @override
   $CountryModelCopyWith<$Res>? get country;
@@ -326,6 +335,7 @@ class __$$_AddressModelCopyWithImpl<$Res>
     Object? stateName = null,
     Object? cityName = null,
     Object? selected = freezed,
+    Object? postalCode = freezed,
   }) {
     return _then(_$_AddressModel(
       id: null == id
@@ -412,6 +422,10 @@ class __$$_AddressModelCopyWithImpl<$Res>
           ? _value.selected
           : selected // ignore: cast_nullable_to_non_nullable
               as bool?,
+      postalCode: freezed == postalCode
+          ? _value.postalCode
+          : postalCode // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -441,7 +455,8 @@ class _$_AddressModel extends _AddressModel {
       @JsonKey(name: "flat_number") required this.flatNumber,
       @JsonKey(name: "state_name") required this.stateName,
       @JsonKey(name: "city_name") required this.cityName,
-      @JsonKey(name: "selected", defaultValue: false) this.selected})
+      @JsonKey(name: "selected", defaultValue: false) this.selected,
+      @JsonKey(name: "postal_code") this.postalCode})
       : super._();
 
   factory _$_AddressModel.fromJson(Map<String, dynamic> json) =>
@@ -502,10 +517,13 @@ class _$_AddressModel extends _AddressModel {
   @override
   @JsonKey(name: "selected", defaultValue: false)
   final bool? selected;
+  @override
+  @JsonKey(name: "postal_code")
+  final String? postalCode;
 
   @override
   String toString() {
-    return 'AddressModel(id: $id, userId: $userId, address: $address, country: $country, state: $state, city: $city, phone: $phone, fullPhone: $fullPhone, countryCode: $countryCode, setDefault: $setDefault, lat: $lat, lang: $lang, isActive: $isActive, addressType: $addressType, addressTypeLabel: $addressTypeLabel, streetName: $streetName, buildingName: $buildingName, flatNumber: $flatNumber, stateName: $stateName, cityName: $cityName, selected: $selected)';
+    return 'AddressModel(id: $id, userId: $userId, address: $address, country: $country, state: $state, city: $city, phone: $phone, fullPhone: $fullPhone, countryCode: $countryCode, setDefault: $setDefault, lat: $lat, lang: $lang, isActive: $isActive, addressType: $addressType, addressTypeLabel: $addressTypeLabel, streetName: $streetName, buildingName: $buildingName, flatNumber: $flatNumber, stateName: $stateName, cityName: $cityName, selected: $selected, postalCode: $postalCode)';
   }
 
   @override
@@ -545,7 +563,9 @@ class _$_AddressModel extends _AddressModel {
             (identical(other.cityName, cityName) ||
                 other.cityName == cityName) &&
             (identical(other.selected, selected) ||
-                other.selected == selected));
+                other.selected == selected) &&
+            (identical(other.postalCode, postalCode) ||
+                other.postalCode == postalCode));
   }
 
   @JsonKey(ignore: true)
@@ -572,7 +592,8 @@ class _$_AddressModel extends _AddressModel {
         flatNumber,
         stateName,
         cityName,
-        selected
+        selected,
+        postalCode
       ]);
 
   @JsonKey(ignore: true)
@@ -591,29 +612,30 @@ class _$_AddressModel extends _AddressModel {
 
 abstract class _AddressModel extends AddressModel {
   const factory _AddressModel(
-      {required final int id,
-      @JsonKey(name: "user_id") required final int userId,
-      required final String address,
-      final CountryModel? country,
-      final StateModel? state,
-      final CityModel? city,
-      required final String phone,
-      @JsonKey(name: "full_phone") required final String fullPhone,
-      @JsonKey(name: "country_code") required final String countryCode,
-      @JsonKey(name: "set_default") required final bool setDefault,
-      required final String lat,
-      required final String lang,
-      @JsonKey(name: "is_active") required final bool isActive,
-      @JsonKey(name: "address_type") required final String addressType,
-      @JsonKey(name: "address_type_label")
-      required final String addressTypeLabel,
-      @JsonKey(name: "street_name") required final String streetName,
-      @JsonKey(name: "building_name") required final String buildingName,
-      @JsonKey(name: "flat_number") required final String flatNumber,
-      @JsonKey(name: "state_name") required final String stateName,
-      @JsonKey(name: "city_name") required final String cityName,
-      @JsonKey(name: "selected", defaultValue: false)
-      final bool? selected}) = _$_AddressModel;
+          {required final int id,
+          @JsonKey(name: "user_id") required final int userId,
+          required final String address,
+          final CountryModel? country,
+          final StateModel? state,
+          final CityModel? city,
+          required final String phone,
+          @JsonKey(name: "full_phone") required final String fullPhone,
+          @JsonKey(name: "country_code") required final String countryCode,
+          @JsonKey(name: "set_default") required final bool setDefault,
+          required final String lat,
+          required final String lang,
+          @JsonKey(name: "is_active") required final bool isActive,
+          @JsonKey(name: "address_type") required final String addressType,
+          @JsonKey(name: "address_type_label")
+          required final String addressTypeLabel,
+          @JsonKey(name: "street_name") required final String streetName,
+          @JsonKey(name: "building_name") required final String buildingName,
+          @JsonKey(name: "flat_number") required final String flatNumber,
+          @JsonKey(name: "state_name") required final String stateName,
+          @JsonKey(name: "city_name") required final String cityName,
+          @JsonKey(name: "selected", defaultValue: false) final bool? selected,
+          @JsonKey(name: "postal_code") final String? postalCode}) =
+      _$_AddressModel;
   const _AddressModel._() : super._();
 
   factory _AddressModel.fromJson(Map<String, dynamic> json) =
@@ -674,6 +696,9 @@ abstract class _AddressModel extends AddressModel {
   @override
   @JsonKey(name: "selected", defaultValue: false)
   bool? get selected;
+  @override
+  @JsonKey(name: "postal_code")
+  String? get postalCode;
   @override
   @JsonKey(ignore: true)
   _$$_AddressModelCopyWith<_$_AddressModel> get copyWith =>

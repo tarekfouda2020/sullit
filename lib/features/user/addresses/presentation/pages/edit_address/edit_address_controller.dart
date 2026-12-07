@@ -20,8 +20,10 @@ class EditAddressController {
   final GenericBloc<Country?> countryCubit = GenericBloc(null);
   final GenericBloc<StateDomainModel?> stateCubit = GenericBloc(null);
   final GenericBloc<City?> cityCubit = GenericBloc(null);
-  final GenericBloc<package.Country?> countryCodeCubit =
-      GenericBloc(CountryPickerHelper.defaultCountrySync);
+  final GenericBloc<CountryCode?> countryCodeCubit = GenericBloc<CountryCode?>(
+      CountryCode.fromCode('AE') ??
+          const CountryCode(
+              name: 'United Arab Emirates', code: 'AE', dialCode: '+971'));
 
   final TextEditingController stateNameCtr = TextEditingController();
   final TextEditingController cityNameCtr = TextEditingController();
@@ -38,6 +40,8 @@ class EditAddressController {
     // cityNameCtr.text = address.city?.name ?? "";
     stateNameCtr.text = address.stateName ?? "";
     cityNameCtr.text = address.cityName ?? "";
+    final addressCountry = CountryCode.fromDialCode(address.countryCode);
+    if (addressCountry != null) countryCodeCubit.onUpdateData(addressCountry);
     addressTypeModel = AddressTypeModel(
         key: address.addressType ?? "", label: address.addressTypeLabel ?? "");
   }
@@ -101,16 +105,6 @@ class EditAddressController {
     return data;
   }
 
-  void showCountryCode(BuildContext context) async {
-    package.Country? data = await showCountryPickerDialog(
-      context,
-      cornerRadius: 3,
-    );
-    if (data != null) {
-      countryCodeCubit.onUpdateData(data);
-    }
-  }
-
   Future<void> editAddress(
       BuildContext context, AddressDomainModel address) async {
     if (formKey.currentState!.validate()) {
@@ -149,12 +143,12 @@ class EditAddressController {
     return EditAddressParams(
         id: address.id ?? 0,
         address: addressController.text,
-        // postalCode: postalCodeController.text,
+        postalCode: postalCodeController.text.trim(),
         // countryId: countryModel?.id ?? address.country!.id,
         stateName: stateNameCtr.text,
         cityName: cityNameCtr.text,
         phone: phoneController.text,
-        countryCode: countryCodeCubit.state.data?.callingCode ?? "",
+        countryCode: countryCodeCubit.state.data?.dialCode ?? "",
         lat: locationCubit.state.model!.lat,
         long: locationCubit.state.model!.lng,
         buildingName: buildingController.text,

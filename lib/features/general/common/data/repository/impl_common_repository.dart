@@ -36,7 +36,7 @@ class ImplCommonRepository extends CommonRepository with ModelToDomain {
 
   @override
   Future<Either<Failure, String>> returnPolicy() async {
-    return await dataSources.supportPolicy();
+    return await dataSources.returnPolicy();
   }
 
   @override

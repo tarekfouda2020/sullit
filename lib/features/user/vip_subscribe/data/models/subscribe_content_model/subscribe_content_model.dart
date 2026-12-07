@@ -13,8 +13,8 @@ class SubscribeContentModel extends BaseApiModel<SubscribeContentDomainModel>
 
   @JsonSerializable(explicitToJson: true)
   factory SubscribeContentModel({
-    required String title,
-    required String description,
+    required String? title,
+    required String? description,
     required String icon,
   }) = _SubscribeContentModel;
 
@@ -24,8 +24,8 @@ class SubscribeContentModel extends BaseApiModel<SubscribeContentDomainModel>
   @override
   SubscribeContentDomainModel toDomainModel() {
     return SubscribeContentDomainModel(
-      title: title,
-      description: description,
+      title: title ?? "",
+      description: description ?? "",
       icon: icon,
     );
   }

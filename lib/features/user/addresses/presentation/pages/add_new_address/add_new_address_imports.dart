@@ -1,9 +1,11 @@
+import 'package:fl_country_code_picker/fl_country_code_picker.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tdd/core/bloc/generic_cubit/generic_cubit.dart';
 import 'package:flutter_tdd/core/constants/dimens.dart';
+import 'package:flutter_tdd/core/helpers/country_code_picker_helper.dart';
 import 'package:flutter_tdd/core/helpers/custom_toast.dart';
 import 'package:flutter_tdd/core/helpers/di.dart';
 import 'package:flutter_tdd/core/helpers/global_context.dart';
@@ -12,9 +14,6 @@ import 'package:flutter_tdd/core/localization/localization_methods.dart';
 import 'package:flutter_tdd/core/models/domain_models/city.dart';
 import 'package:flutter_tdd/core/models/domain_models/country.dart';
 import 'package:flutter_tdd/core/models/domain_models/state.dart';
-import 'package:flutter_tdd/core/package/country_calling_code_picker-2.0.1/lib/country.dart'
-    as package;
-import 'package:flutter_tdd/core/package/country_calling_code_picker-2.0.1/lib/functions.dart';
 import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/widgets/DefaultButton.dart';
@@ -31,7 +30,6 @@ import 'package:flutter_tdd/features/user/addresses/domain/use_cases/get_states_
 import 'package:flutter_tdd/features/user/addresses/domain/use_cases/set_add_new_address.dart';
 import 'package:flutter_tdd/features/user/addresses/presentation/pages/add_new_address/widgets/add_new_address_widgets_imports.dart';
 
-import '../../../../../../core/helpers/country_picker_helper.dart';
 
 part 'add_new_address.dart';
 part 'add_new_address_controller.dart';

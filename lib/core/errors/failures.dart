@@ -25,3 +25,12 @@ class NetWorkFailure extends Failure {
     return "Network connection failed";
   }
 }
+
+class CustomFailure extends Failure {
+  final String? message;
+  CustomFailure({ this.message});
+  @override
+  String toString() {
+    return message ?? "custom error empty";
+  }
+}

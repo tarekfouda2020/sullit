@@ -23,7 +23,6 @@ class PayMethodDomainModel extends BaseDomainModel {
     this.isSelected = false,
   });
 
-  /// there is no cash option in giftCard payment
   PayTypeEnum getPaymentType() {
     switch (paymentTypeKey) {
       case "paymob":

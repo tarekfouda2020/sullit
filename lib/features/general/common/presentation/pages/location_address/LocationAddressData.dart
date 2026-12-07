@@ -93,7 +93,10 @@ class LocationAddressData {
     var latLng = LatLng(location?.lat ?? 0, location?.lng ?? 0);
     var fullAddress = await getIt<LocationService>()
         .getFullAddress(latLng, setCountryName: false);
-    if ((fullAddress?.countryCode ?? "").toUpperCase() != "AE") {
+    /// restrict to the user's own country: the one in GlobalState,
+    /// same value sent as X-App-Country
+    if ((fullAddress?.countryCode ?? "").toUpperCase() !=
+        AppConstants.countryCode) {
       CustomToast.showSimpleToast(msg: tr("countryLocation"));
       return;
     }

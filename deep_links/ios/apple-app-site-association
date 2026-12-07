@@ -1,0 +1,30 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "RGY2X9J248.ua.suliit.com"
+        ],
+        "components": [
+          {
+            "/": "/products/*",
+            "comment": "Open product details page. /products/{productId}?platform=mobile"
+          },
+          {
+            "/": "/shops/*",
+            "comment": "Open shop / pharmacy / restaurant page. /shops/{shopId}?platform=mobile&merchant={0|1|2}"
+          },
+          {
+            "/": "/cart",
+            "comment": "Import a shared cart. /cart?token={cartToken}"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "RGY2X9J248.ua.suliit.com"
+    ]
+  }
+}

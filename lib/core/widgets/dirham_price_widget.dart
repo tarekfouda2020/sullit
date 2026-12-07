@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/constants/app_constants.dart';
 import 'package:flutter_tdd/core/constants/gaps.dart';
 import 'package:flutter_tdd/core/extensions/string_helper_extension.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
@@ -21,6 +22,10 @@ class DirhamPrice extends StatelessWidget {
   final CrossAxisAlignment? crossAxisAlignment;
   final double? currencyOffset;
 
+  /// false when placed inside a WidgetSpan / unbounded Row:
+  /// Flexible needs bounded width, so the amount renders as plain Text
+  final bool flexibleAmount;
+
   const DirhamPrice({
     Key? key,
     required this.amount,
@@ -36,6 +41,7 @@ class DirhamPrice extends StatelessWidget {
     this.showMinus = false,
     this.applySameStyle = true,
     this.applyDashSeperate = true,
+    this.flexibleAmount = true,
   }) : super(key: key);
 
   @override
@@ -47,27 +53,40 @@ class DirhamPrice extends StatelessWidget {
     final TextStyle? finalCurrencyStyle =
         currencyStyle ?? (applySameStyle! ? baseTextStyle : null);
 
+    final Widget amountText = Text(
+      showMinus! ? "-${formattedAmount()}" : formattedAmount(),
+      style: baseTextStyle.copyWith(
+          // fontFamily: AppTheme.dirhamFontFamily,
+          height: 0),
+    );
+
+    final Widget amountWidget =
+        flexibleAmount ? Flexible(child: amountText) : amountText;
+
+    final Widget symbolWidget = DirhamCurrencySymbol(
+      useAlternativeSymbol: useAlternativeSymbol,
+      currencyOffset: currencyOffset,
+      textStyle: finalCurrencyStyle,
+    );
+
     return Directionality(
       textDirection: textDirection ?? TextDirection.ltr,
       child: Row(
         crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(
-            child: Text(
-              showMinus! ? "-${formattedAmount()}" : formattedAmount(),
-              style: baseTextStyle.copyWith(
-                // fontFamily: AppTheme.dirhamFontFamily,
-                  height: 0),
-            ),
-          ),
-          if (showMinus == false) Gaps.hGap2,
-          DirhamCurrencySymbol(
-            useAlternativeSymbol: useAlternativeSymbol,
-            currencyOffset: currencyOffset,
-            textStyle: finalCurrencyStyle,
-          ),
-        ],
+
+        /// UAE -> symbol then amount. outside UAE -> amount then symbol (20.00 SAR)
+        children: AppConstants.isUAE
+            ? [
+                symbolWidget,
+                if (showMinus == false) Gaps.hGap2,
+                amountWidget,
+              ]
+            : [
+                amountWidget,
+                Gaps.hGap2,
+                symbolWidget,
+              ],
       ),
     );
   }

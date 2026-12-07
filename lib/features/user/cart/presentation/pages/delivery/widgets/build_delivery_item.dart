@@ -22,7 +22,7 @@ class BuildDeliveryItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Center(
-                child: Text("${shippingModel.name} is not available for now",
+                child: Text("'${shippingModel.name}' is not available for now",
                   style: AppTextStyle.s15_w600(color: context.colors.black),
                 ),
               ),

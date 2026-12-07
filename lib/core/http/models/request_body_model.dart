@@ -5,6 +5,7 @@ class RequestBodyModel {
   final bool showLoader;
   final bool forceRefresh;
   final bool haveFile;
+  final bool useCache;
 
   RequestBodyModel({
     required this.url,
@@ -13,5 +14,6 @@ class RequestBodyModel {
     this.forceRefresh = true,
     required this.errorFunc,
     this.haveFile = true,
+    this.useCache = true,
   });
 }

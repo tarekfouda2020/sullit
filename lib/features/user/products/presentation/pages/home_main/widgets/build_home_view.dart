@@ -122,7 +122,7 @@ class BuildHomeView extends StatelessWidget {
                 bloc: controller.bannerOnTopCubit,
                 builder: (context, state) {
                   if (state.data) return const SizedBox.shrink();
-                  return _buildVipBanner(context, false);
+                  return VipBannerWidget(controller: controller, onTop: false);
                 },
               ),
           ],
@@ -143,7 +143,7 @@ class BuildHomeView extends StatelessWidget {
                     child: AnimatedOpacity(
                       opacity: state.data ? 1 : 0,
                       duration: const Duration(milliseconds: 250),
-                      child: _buildVipBanner(context, true),
+                      child: VipBannerWidget(controller: controller, onTop: true),
                     ),
                   ),
                 );
@@ -151,21 +151,6 @@ class BuildHomeView extends StatelessWidget {
             ),
           ),
       ],
-    );
-  }
-
-  Widget _buildVipBanner(BuildContext context, bool onTop) {
-    return GestureDetector(
-      onTap: () => controller.onPressSeeOffers(context),
-      child: Container(
-        width: double.infinity,
-        color: context.colors.customBackground,
-        padding: EdgeInsetsDirectional.fromSTEB(
-          20, onTop ? 10 : 5,
-          20, onTop ? 10 : 37,
-        ),
-        child: Image.asset(Res.vipBanner),
-      ),
     );
   }
 

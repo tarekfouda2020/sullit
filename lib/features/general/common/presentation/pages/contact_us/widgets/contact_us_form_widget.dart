@@ -42,7 +42,7 @@ class ContactUsFormWidget extends StatelessWidget {
           BuildInputLabel(
             label: tr("phoneNumber"),
           ),
-          BlocBuilder<GenericBloc<Country?>, GenericState<Country?>>(
+          BlocBuilder<GenericBloc<CountryCode?>, GenericState<CountryCode?>>(
             bloc: controller.countryCubit,
             builder: (context, state) {
               return GenericTextField(
@@ -57,9 +57,8 @@ class ContactUsFormWidget extends StatelessWidget {
                 hint: "53534332",
                 margin: Dimens.marginTop5Bottom12,
                 validate: (value) =>
-                    ((state.data?.callingCode ?? "") + (value ?? ""))
-                        .validatePhoneOrNull(),
-                prefixIcon: PhoneFieldPrefixWidget(
+                    value?.isValidPhoneForCountry(state.data?.code),
+                prefixIcon: CountryCodePrefixWidget(
                   countryCubit: controller.countryCubit,
                 ),
               );

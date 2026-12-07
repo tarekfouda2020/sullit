@@ -9,6 +9,8 @@ class PaymentController {
 
   int combinedOrderId = 0;
 
+  bool _hasPaymnetDone = false;
+
   void init(
     String initialUrl,
     BuildContext context, {
@@ -19,9 +21,9 @@ class PaymentController {
     orderPaymentFromInstore = orderPayFromInstore;
     webController = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setNavigationDelegate(
-        _navigationDelegate(context),
-      )
+      ..setNavigationDelegate(_navigationDelegate(context))
+      ..clearCache()
+      ..clearLocalStorage()
       ..loadRequest(Uri.parse(initialUrl));
   }
 
@@ -44,38 +46,47 @@ class PaymentController {
 
   Future<void> handleUrlChange(BuildContext context, String url) async{
     log("====>>>---- $url ----<<<<====");
-    if (url.contains("combined_order_id")) {
-      combinedOrderId = int.parse(url.split('combined_order_id=').last);
-      if (orderPaymentFromInstore) {
-        AutoRouter.of(context).push(
-          InstoreConfirmBuyingRoute(combinedId: combinedOrderId),
-        );
-      } else {
-        AutoRouter.of(context).push(
-          CartConfirmBuyingRoute(
-            combinedId: combinedOrderId,
-            paymentFromHome: orderPaymentFromHome,
-          ),
-        );
-      }
-    } else if (url.contains('Fail')) {
+   if (url.contains('Fail')) {
       CustomToast.showSimpleToast(
         msg: tr("paymentFailed"),
         type: ToastType.error,
       );
-      AutoRouter.of(context).pop();
-    } else if (url.contains('success')) {
-      log("====>>>---- $url ----<<<<====");
-      if(Platform.isIOS){
-       await Future.delayed(const Duration(seconds: 3));
-      }
-      CustomToast.showSimpleToast(
-        msg: tr('paymentDone'),
-        type: ToastType.success,
-      );
-      if(combinedOrderId == 0){
-        AutoRouter.of(context).pop(true);
-      }
+      // popForced: PopScope(canPop: false) blocks normal pop()
+      AutoRouter.of(context).popForced();
+    } else if (url.contains('success-payment')) {
+     log("====>>>----  success payment $url ----<<<<====");
+     if (url.contains("combined_order_id")) {
+       combinedOrderId = int.parse(url.split('combined_order_id=').last);
+       if (orderPaymentFromInstore) {
+         AutoRouter.of(context).push(
+           InstoreConfirmBuyingRoute(combinedId: combinedOrderId),
+         );
+       } else {
+         AutoRouter.of(context).push(
+           CartConfirmBuyingRoute(
+             combinedId: combinedOrderId,
+             paymentFromHome: orderPaymentFromHome,
+           ),
+         );
+       }
+     }else{
+       // success url fires twice (stripe redirect + success page): pop once only
+       if (_hasPaymnetDone) return;
+       // if(Platform.isIOS){
+       //  await Future.delayed(const Duration(seconds: 3));
+       // }
+       CustomToast.showSimpleToast(
+         msg: tr('paymentDone'),
+         type: ToastType.success,
+       );
+       _hasPaymnetDone = true;
+       AutoRouter.of(context).popForced(true);
+     }
+
+
+
+
+
     }
   }
 
@@ -88,14 +99,23 @@ class PaymentController {
   }
 
   void onPressBack(BuildContext context){
-    AutoRouter.of(context).pushAndPopUntil(
-      HomeRoute(index: 0),
-      predicate: (route) => route.settings.name == HomeRoute.name,
-    );
-    CustomToast.showSimpleToast(
-      msg: tr("payment_not_completed"),
-      type: ToastType.error,
-    );
+    if(_hasPaymnetDone){
+      CustomToast.showSimpleToast(
+        msg: tr('paymentDone'),
+        type: ToastType.success,
+      );
+      AutoRouter.of(context).popForced(true);
+    }else{
+      AutoRouter.of(context).pushAndPopUntil(
+        HomeRoute(index: 0),
+        predicate: (route) => route.settings.name == HomeRoute.name,
+      );
+      CustomToast.showSimpleToast(
+        msg: tr("payment_not_completed"),
+        type: ToastType.error,
+      );
+    }
+
   }
 
 
@@ -115,3 +135,4 @@ class PaymentController {
 
 
 }
+

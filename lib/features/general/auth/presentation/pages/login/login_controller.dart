@@ -12,10 +12,7 @@ class LoginController {
   final TextEditingController email = TextEditingController();
   final TextEditingController phone = TextEditingController();
   final TextEditingController password = TextEditingController();
-  final GenericBloc<CountryCode?> countryCubit = GenericBloc<CountryCode?>(
-      CountryCode.fromCode('AE') ??
-          const CountryCode(
-              name: 'United Arab Emirates', code: 'AE', dialCode: '+971'));
+  final GenericBloc<CountryCode?> countryCubit = GenericBloc<CountryCode?>(CountryCodePickerHelper.defaultCountry());
   final GenericBloc<bool> passwordCubit = GenericBloc(false);
   final GenericBloc<int> tabsCubit = GenericBloc(0);
   final GenericBloc<bool?> refreshValidationCubit = GenericBloc(null);

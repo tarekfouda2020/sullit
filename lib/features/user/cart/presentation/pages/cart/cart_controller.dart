@@ -86,7 +86,8 @@ class CartController {
 
   void whileOnIncreaseCount(BuildContext context, GeneralCartItem cartItem,
       String value, GenericBloc<int> qntCubit) {
-    if (qntCubit.state.data < cartItem.stockQty) {
+    bool canIncrease = (qntCubit.state.data < cartItem.stockQty) || cartItem.isFresh;
+    if (canIncrease) {
       var newQty = qntCubit.state.data + 1;
       qntCubit.onUpdateData(newQty);
       DebounceHelper.instance.startSearch(

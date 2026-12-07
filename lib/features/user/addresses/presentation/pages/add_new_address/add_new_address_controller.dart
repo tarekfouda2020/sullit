@@ -21,8 +21,7 @@ class AddNewAddressController {
   final GlobalKey<DropdownSearchState> addressTypeKey = GlobalKey();
   final LocationCubit locationCubit = LocationCubit();
 
-  final GenericBloc<package.Country?> countryCodeCubit =
-      GenericBloc(CountryPickerHelper.defaultCountrySync);
+  final GenericBloc<CountryCode?> countryCodeCubit = GenericBloc<CountryCode?>(CountryCodePickerHelper.defaultCountry());
   final GenericBloc<Country?> countryCubit = GenericBloc(null);
   final GenericBloc<StateDomainModel?> stateCubit = GenericBloc(null);
   final GenericBloc<City?> cityCubit = GenericBloc(null);
@@ -86,39 +85,6 @@ class AddNewAddressController {
     return data;
   }
 
-  void showCountryCode(BuildContext context) async {
-    package.Country? data = await showCountryPickerSheet(
-      context,
-      cancelWidget: PositionedDirectional(
-        end: 10,
-        child: InkWell(
-          onTap: () => Navigator.of(context).pop(),
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
-            decoration: BoxDecoration(
-              color: context.colors.primary,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              tr("cancel"),
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white),
-            ),
-          ),
-        ),
-      ),
-      cornerRadius: 3,
-      backgroundColor: context.colors.white,
-      textColor: context.colors.black,
-      chooseRegionText: tr("chooseRegion"),
-      getLocalizedCountryName: CountryPickerHelper.getLocalizedCountryName,
-      translate: (key) => tr(key),
-    );
-    if (data != null) {
-      countryCodeCubit.onUpdateData(data);
-    }
-  }
-
   Future<void> addNewAddress(BuildContext context) async {
     if (formKey.currentState!.validate()) {
       var params = await _addressParams();
@@ -151,13 +117,12 @@ class AddNewAddressController {
     return AddAddressParams(
       address: addressController.text,
       addressType: addressTypeModel!.key,
-      // postalCode: postalCodeController.text,
-      // postalCode: await getPostalCode(),
+      postalCode: postalCodeController.text.trim(),
       countryId: countryModel?.id,
       stateId: stateNameCtr.text,
       cityId: cityNameCtr.text,
       phone: phoneController.text,
-      countryCode: countryCodeCubit.state.data?.callingCode ?? "",
+      countryCode: countryCodeCubit.state.data?.dialCode ?? "",
       lat: locationEntity()?.lat ?? 0.0,
       long: locationEntity()?.lng ?? 0.0,
       streetName: streetNameController.text,

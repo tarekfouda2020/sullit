@@ -19,17 +19,17 @@ class CustomFlutterError {
 
   void initFlutterError() {
     FlutterError.onError = (FlutterErrorDetails details) {
-      if (kDebugMode) {
-        FlutterError.presentError(details);
-        _logFlutterError(details);
-      }
+      // if (kDebugMode) {
+      //   FlutterError.presentError(details);
+      //   _logFlutterError(details);
+      // }
       FirebaseCrashlytics.instance.recordFlutterFatalError(details);
     };
 
     PlatformDispatcher.instance.onError = (error, stack) {
-      if(kDebugMode){
-        _logger.e(error, error: error, stackTrace: stack);
-      }
+      // if(kDebugMode){
+      //   _logger.e(error, error: error, stackTrace: stack);
+      // }
       FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
       return true;
     };

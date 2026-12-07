@@ -29,42 +29,30 @@ class ProfileController {
 
   ProfileController(BuildContext context) {
     getInitialData(context);
-    getCurrentSubscription(refresh: false);
-    getCurrentSubscription();
+    if(context.isShareHolder){
+      getCurrentSubscription(refresh: false);
+      getCurrentSubscription();
+    }
   }
 
   Future<void> getInitialData(BuildContext context) async {
     var user = context.read<UserCubit>().state.model;
-    if (user != UserDomainModel()) {
-      nameController.text = user?.name ?? "";
-      emailController.text = user?.email ?? "";
-      phoneController.text = user?.phone ?? "";
-      await _initializeCountryFromUser(context, user);
-      addressModel = user?.address;
-      addressController.text = user?.address?.address ?? "";
-      verifyPhoneCubit.onUpdateData(user?.isPhoneActive ?? false);
+    if (user != null) {
+      nameController.text = user.name ?? "";
+      emailController.text = user.email ?? "";
+      phoneController.text = user.phone ?? "";
+      addressModel = user.address;
+      addressController.text = user.address?.address ?? "";
+      verifyPhoneCubit.onUpdateData(user.isPhoneActive ?? false);
+       _initializeCountryFromUser(context, user);
     }
   }
 
   Future<void> _initializeCountryFromUser(BuildContext context, UserDomainModel? user) async {
-    countryCubit.onUpdateData(CountryCode.fromCode('AE') ??
-        const CountryCode(
-            name: 'United Arab Emirates', code: 'AE', dialCode: '+971'));
-    return;
-    // if (user?.countryCode != null && user!.countryCode!.isNotEmpty) {
-    //   try {
-    //     final country = await CountryPickerHelper.getCountryByCallingCode(context, user.countryCode!);
-    //     if (country != null) {
-    //       countryCubit.onUpdateData(country);
-    //     } else {
-    //       countryCubit.onUpdateData(CountryPickerHelper.defaultCountrySync);
-    //     }
-    //   } catch (e) {
-    //     countryCubit.onUpdateData(CountryPickerHelper.defaultCountrySync);
-    //   }
-    // } else {
-    //   countryCubit.onUpdateData(CountryPickerHelper.defaultCountrySync);
-    // }
+    var userPhoneCode = user?.countryCode?.trim();
+    final country = CountryCode.fromDialCode(userPhoneCode);
+    var defaultCountry = CountryCodePickerHelper.defaultCountry();
+    countryCubit.onUpdateData(country ?? defaultCountry);
   }
 
   // void showCountryCode(BuildContext context) async {
@@ -233,11 +221,10 @@ class ProfileController {
   // }
 
   void _cashAndRoute(UserDomainModel data, BuildContext context) async {
-    SharedPreferences preferences = await SharedPreferences.getInstance();
     UserDomainModel model = data;
-    await preferences.setString("user", json.encode(model.toJson()));
-    context.read<UserCubit>().onUpdateUserData(model);
-    verifyPhoneCubit.onUpdateData(model.isPhoneActive!);
+    // Saves api response to local storage (prefs) and UserCubit in one place.
+    await getIt<UserServiceHelper>().updateUserdata(context, model);
+    verifyPhoneCubit.onUpdateData(model.isPhoneActive ?? false);
     CustomToast.showSimpleToast(
       msg: tr('informationUpdatedSuccessfully'),
       type: ToastType.success,

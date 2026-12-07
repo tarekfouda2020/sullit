@@ -8,13 +8,7 @@ class ReturnPolicy extends StatefulWidget {
 }
 
 class _ReturnPolicyState extends State<ReturnPolicy> {
-  late PrivacyController controller;
-
-  @override
-  void initState() {
-    controller = PrivacyController();
-    super.initState();
-  }
+  final ReturnPolicyController controller = ReturnPolicyController();
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +16,7 @@ class _ReturnPolicyState extends State<ReturnPolicy> {
       backgroundColor: context.colors.customBackground,
       appBar: DefaultAppBar(title: tr('returnPolicy')),
       body: BlocBuilder<GenericBloc<String?>, GenericState<String?>>(
-        bloc: controller.privacyBloc,
+        bloc: controller.returnPolicyBloc,
         builder: (context, state) {
           if (state is GenericUpdateState) {
             return SingleChildScrollView(

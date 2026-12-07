@@ -36,9 +36,9 @@ class AiChatOrderCardWidget extends StatelessWidget {
               style: AppTextStyle.s12_w400(color: context.colors.blackTextColor),
             ),
             Gaps.vGap8,
-            Text(
-              '${data.total} ${CurrencyHelper.symbol}',
-              style: AppTextStyle.s14_w600(color: context.colors.primary),
+            DirhamPrice(
+              amount: data.total,
+              textStyle: AppTextStyle.s14_w600(color: context.colors.primary),
             ),
           ],
         ),

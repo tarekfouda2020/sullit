@@ -68,7 +68,18 @@ class DeliveryController {
     );
   }
 
+  bool get noSupportedMethodsForAll {
+    return sellerShippingBloc.state.data.every(
+          (e) => !e.activeDelivery && !e.activePickup,
+    );
+  }
+
   void onPresContinue(BuildContext context) {
+    if (noSupportedMethodsForAll) {
+      CustomToast.showSimpleToast(msg: tr("un_support_delivery_point"));
+      return;
+    }
+   
     if (hasSellerWithUnselectedPickup) {
       CustomToast.showSimpleToast(msg: tr("chooseNearestPickupPoint"));
       return;

@@ -1,3 +1,5 @@
+import 'package:flutter_tdd/core/constants/local_storage_keys.dart';
+import 'package:flutter_tdd/core/helpers/global_state.dart';
 import 'package:flutter_tdd/core/helpers/location_iq_helper.dart';
 import 'package:flutter_tdd/core/http/generic_http/api_names.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -19,7 +21,9 @@ class LocationIqParams {
 
   String autoCompleteUrl() {
     final String iqKey = LocationIqHelper.instance.key;
-    return "?key=$iqKey&q=$keyword&limit=$maxSuggestionsNumbers&dedupe=$min&countrycodes=ae";
+    final String savedCode =  GlobalState.instance.get(GlobalStateKeys.countryCode);
+    final String code = savedCode.toLowerCase();
+    return "?key=$iqKey&q=$keyword&limit=$maxSuggestionsNumbers&dedupe=$min&countrycodes=$code";
   }
 
   String addressUrl() {

@@ -16,7 +16,8 @@ class Get extends DioHelper {
     try {
       var response = await dio.get(params.url,
           queryParameters: params.body,
-          options: getIt<DioOptions>()(forceRefresh: params.forceRefresh));
+          options: getIt<DioOptions>()(
+              forceRefresh: params.forceRefresh, useCache: params.useCache));
       return getIt<HandleErrors>().statusError(response, params.errorFunc);
     } on DioException catch (e) {
       getIt<HandleErrors>()

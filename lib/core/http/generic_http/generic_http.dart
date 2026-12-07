@@ -27,6 +27,7 @@ class GenericHttpImpl<T> extends GenericHttp<T> {
       url: model.url,
       showLoader: model.showLoader ?? false,
       forceRefresh: model.refresh,
+      useCache: model.useCache,
       errorFunc: model.errorFunc ?? (data) => data,
       body: model.requestBody ?? {},
     );

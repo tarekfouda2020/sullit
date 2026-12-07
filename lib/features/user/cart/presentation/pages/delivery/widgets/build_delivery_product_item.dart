@@ -31,9 +31,15 @@ class BuildDeliveryProductItem extends StatelessWidget {
                     text: cartItem.name,
                     style: AppTextStyle.s14_w400(color: context.colors.black),
                     children: [
-                      TextSpan(
-                        text: "  ${cartItem.price} ${CurrencyHelper.symbol}",
-                        style: AppTextStyle.s14_w600(color: context.colors.primary),
+                      const TextSpan(text: "  "),
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: DirhamPrice(
+                          amount: getPrice(),
+                          flexibleAmount: false,
+                          textStyle: AppTextStyle.s14_w600(
+                              color: context.colors.primary),
+                        ),
                       ),
                     ],
                   ),
@@ -46,18 +52,12 @@ class BuildDeliveryProductItem extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Text("${tr("total")} :", style: AppTextStyle.s14_w400(color: context.colors.black)),
-                    Row(
-                      children: [
-                        Text(
-                          cartItem.price,
-                          style: AppTextStyle.s14_w600(color: context.colors.primary),
-                        ),
-                        Gaps.hGap6,
-                        Text(
-                          CurrencyHelper.symbol,
-                          style: AppTextStyle.s14_w600(color: context.colors.primary),
-                        ),
-                      ],
+                    DirhamPrice(
+                      amount: getTotalPrice(),
+                      textStyle:
+                          AppTextStyle.s14_w600(color: context.colors.primary),
+                      currencyStyle:
+                          AppTextStyle.s14_w600(color: context.colors.primary),
                     ),
                     const Spacer(),
                     Text("${tr("quantity")} : ${cartItem.quantity}",
@@ -71,4 +71,17 @@ class BuildDeliveryProductItem extends StatelessWidget {
       ),
     );
   }
+
+
+  String getTotalPrice(){
+    var total = double.parse(cartItem.price.cleanNumber) * cartItem.quantity;
+    return total.toStringAsFixed(2);
+  }
+
+  String getPrice(){
+    var price = double.parse(cartItem.price.cleanNumber);
+    return price.toStringAsFixed(2);
+  }
+
+
 }

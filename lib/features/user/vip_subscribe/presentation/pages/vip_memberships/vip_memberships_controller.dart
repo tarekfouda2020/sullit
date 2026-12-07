@@ -198,7 +198,7 @@ class VipMembershipsController {
         await AutoRouter.of(context).push(PaymentRoute(transactionUrl: url));
     // AutoRouter.of(context).pop();
     if (result == true) {
-      await getCurrentSubscription();
+      await getCurrentSubscription(refresh: true);
       CustomToast.showSimpleToast(
           msg: tr("subscribedSuccess"), type: ToastType.success);
     }

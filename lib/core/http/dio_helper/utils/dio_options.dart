@@ -4,7 +4,9 @@ import 'package:tf_dio_cache/tf_dio_cache.dart';
 
 @lazySingleton
 class DioOptions {
-  Options call({bool forceRefresh = true}) {
+  Options call({bool forceRefresh = true, bool useCache = true}) {
+    // No cache extras => interceptor skips read, write and stale-on-error.
+    if (!useCache) return Options();
     return buildCacheOptions(
       const Duration(hours: 3),
       maxStale: const Duration(days: 7),

@@ -23,8 +23,7 @@ mixin ModelToDomain {
 
   /// MyResult<List<BlobModel>> result = await iBlobRemoteSource.uploadAttachment(file);
   /// return toDomainResultList<Blob, BlobModel>(result);
-  Either<Failure, List<D>> toDomainResultList<D, M extends BaseApiModel>(
-      Either<Failure, List<M>> result) {
+  Either<Failure, List<D>> toDomainResultList<D, M extends BaseApiModel>(Either<Failure, List<M>> result) {
     return result.fold(
       (error) {
         return Left(error);

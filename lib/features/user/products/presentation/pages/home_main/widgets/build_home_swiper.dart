@@ -49,17 +49,12 @@ class BuildHomeSwiper extends StatelessWidget {
                 ),
         ),
         Gaps.vGap8,
+        if(slider.isNotEmpty)
         BlocBuilder<GenericBloc<int>, GenericState<int>>(
           bloc: controller.swiperIndexCubit,
           builder: (context, state) {
-            int currentIndex = 0;
-
-            if (state is GenericUpdateState<int>) {
-              currentIndex = state.data;
-            }
-
             return AnimatedSmoothIndicator(
-              activeIndex: currentIndex,
+              activeIndex: state.data,
               count: slider.take(5).toList().length,
               effect: WormEffect(
                 dotHeight: 8,

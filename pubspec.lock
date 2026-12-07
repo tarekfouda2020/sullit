@@ -1718,6 +1718,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.5.1"
+  postcode_checker:
+    dependency: "direct main"
+    description:
+      name: postcode_checker
+      sha256: "11bb386d040aecf3502fe109670bccb2c259bcc1b4b81511033f7893817c3fec"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.2"
   process:
     dependency: transitive
     description:

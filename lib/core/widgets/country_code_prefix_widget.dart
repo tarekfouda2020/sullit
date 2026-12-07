@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_tdd/core/bloc/generic_cubit/generic_cubit.dart';
 import 'package:flutter_tdd/core/constants/gaps.dart';
+import 'package:flutter_tdd/core/helpers/country_code_picker_helper.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 
@@ -24,8 +25,8 @@ class CountryCodePrefixWidget extends StatelessWidget {
         final country = state.data;
         return GestureDetector(
           onTap: () async {
-            final selected =
-                await const FlCountryCodePicker().showPicker(context: context);
+            CountryCode? selected =
+                await CountryCodePickerHelper.pickCountryCode(context);
             if (selected != null) {
               countryCubit.onUpdateData(selected);
               afterSelect?.call();

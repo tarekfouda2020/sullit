@@ -46,9 +46,7 @@ class MembershipSubscribeController {
 
   Future<void> getSubscriptionContent({bool fromRemote = true}) async {
     var result = await GetSubscriptionContent().call(fromRemote);
-    if (result != null) {
-      subscriptionContentBloc.onUpdateData(result);
-    }
+    subscriptionContentBloc.onUpdateData(result);
   }
 
   Future<void> getSubscriptions(int page, {bool refresh = true}) async {

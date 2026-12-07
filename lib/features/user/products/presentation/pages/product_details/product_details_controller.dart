@@ -564,9 +564,9 @@ class ProductDetailsController implements CartSheetController {
   }
 
   @override
-  Future<void> onIncreaseCart(
-      BuildContext context, GeneralCartItem cartItem, GenericBloc<int> qntCubit, String value) async {
-    if (qntCubit.state.data < cartItem.stockQty) {
+  Future<void> onIncreaseCart(BuildContext context, GeneralCartItem cartItem, GenericBloc<int> qntCubit, String value) async {
+    var canIncrease = qntCubit.state.data < cartItem.stockQty || cartItem.isFresh;
+    if (canIncrease) {
       var newQty = qntCubit.state.data + 1;
       qntCubit.onUpdateData(newQty);
       DebounceHelper.instance.startSearch(

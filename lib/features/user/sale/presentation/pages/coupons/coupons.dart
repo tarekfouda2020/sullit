@@ -86,25 +86,6 @@ class _CouponsState extends State<Coupons> with TickerProviderStateMixin {
                 )
               ],
             ),
-            // body: RefreshIndicator(
-            //   onRefresh: () => controller.getCoupons(1),
-            //   child: PagedGridView<int, Coupon>(
-            //     padding: Dimens.paddingAll15PX,
-            //     pagingController: controller.pagingController,
-            //     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            //       crossAxisSpacing: 15.r,
-            //       mainAxisSpacing: 15.r,
-            //       crossAxisCount: 2,
-            //       childAspectRatio: .71,
-            //     ),
-            //     builderDelegate: PagedChildBuilderDelegate<Coupon>(
-            //       firstPageProgressIndicatorBuilder: (_) =>
-            //           const BuildLoadingCoupons(),
-            //       itemBuilder: (_, item, index) => BuildCouponItem(couponModel: item),
-            //       noItemsFoundIndicatorBuilder: (cxt) => const BuildEmptyDataView(),
-            //     ),
-            //   ),
-            // ),
           )
         : Visibility(
             visible: !context.isShareHolder,
@@ -117,6 +98,10 @@ class _CouponsState extends State<Coupons> with TickerProviderStateMixin {
               ),
               body: const BuildEmptyDataView(),
             ),
-            child: const MembershipSubscribe(showAppBar: false));
+            child: context.isAuth
+                ?const MembershipSubscribe(showAppBar: false)
+                : const BuildAuthDialog(),
+
+    );
   }
 }

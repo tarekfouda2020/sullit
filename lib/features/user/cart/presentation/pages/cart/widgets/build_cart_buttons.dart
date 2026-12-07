@@ -37,28 +37,14 @@ class BuildCartButtons extends StatelessWidget {
                       style: AppTextStyle.s12_w400(
                           color: context.colors.textColor)),
                   Gaps.vGap6,
-                  // DirhamPrice(
-                  //   amount:
-                  //       cartModel.calculableTotal?.toStringAsFixed(2) ?? "0.00",
-                  //   currencyStyle:
-                  //       AppTextStyle.s18_w400(color: context.colors.primary),
-                  //   textStyle:
-                  //       AppTextStyle.s14_w600(color: context.colors.primary),
-                  //   currencyOffset: 0,
-                  // ),
-                  Row(
-                    children: [
-                      Text(
+                  DirhamPrice(
+                    amount:
                         cartModel.calculableTotal?.toStringAsFixed(2) ?? "0.00",
-                        style: AppTextStyle.s14_w600(color: context.colors.primary),
-                      ),
-                      Gaps.hGap6,
-                      Text(
-                        CurrencyHelper.symbol,
-                        style: AppTextStyle.s14_w600(color: context.colors.primary),
-                      ),
-
-                    ],
+                    currencyOffset: 0,
+                    textStyle:
+                        AppTextStyle.s14_w600(color: context.colors.primary),
+                    currencyStyle:
+                        AppTextStyle.s14_w600(color: context.colors.primary),
                   ),
                 ],
               ),

@@ -13,6 +13,9 @@ class HomeMainController {
   final GenericBloc<List<ProductCard>> bestRatedCubit = GenericBloc([]);
   final GenericBloc<List<BrandDomainModel>> brandsCubit = GenericBloc([]);
   final GenericBloc<bool> bannerOnTopCubit = GenericBloc(false);
+  // VIP banner stays closed for the whole app session (GlobalState lives in memory only).
+  final GenericBloc<bool> vipBannerClosedCubit = GenericBloc<bool>(
+      GlobalState.instance.get(GlobalStateKeys.vipBannerClosed) == true);
   final GenericBloc<File> prescriptionFileCubit = GenericBloc<File>(File(""));
   final GenericBloc<SavedPrescriptionModel?> selectedSavedPrescriptionCubit =
       GenericBloc<SavedPrescriptionModel?>(null);
@@ -608,6 +611,11 @@ class HomeMainController {
 
   Future<void> getSavedIds() async {
     _deletedOrdersIds =  await OrdersHelper.instance.getCurrentOrdersSavedIds();
+  }
+
+  void onCloseVipBanner() {
+    GlobalState.instance.set(GlobalStateKeys.vipBannerClosed, true);
+    vipBannerClosedCubit.onUpdateData(true);
   }
 
   void removeTrackedOrder(int id, int index){

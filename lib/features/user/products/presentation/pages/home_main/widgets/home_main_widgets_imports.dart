@@ -116,6 +116,8 @@ part 'categories_header_widget.dart';
 
 part 'vip_offers_widget.dart';
 
+part 'vip_banner_widget.dart';
+
 part 'deals_count_down_widget.dart';
 
 part 'vip_offers_form_widget.dart';

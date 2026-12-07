@@ -28,7 +28,7 @@ class PharmacyFeesSheetWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          BottomSheetHeaderWidget(title: feesCubit.state.data!.title),
+          BottomSheetHeaderWidget(title: feesCubit.state.data!.title ?? ""),
           Gaps.vGap8,
           if (showDelivery)
             PharmacyFeesItemWidget(

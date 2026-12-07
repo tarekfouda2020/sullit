@@ -8,7 +8,7 @@ class FessMechanismModel with _$FessMechanismModel {
   const FessMechanismModel._();
   @JsonSerializable(explicitToJson: true)
   factory FessMechanismModel({
-    required String title,
+    required String? title,
     required FessModel delivery,
     required FessModel service,
     required FessModel technology,
@@ -24,8 +24,8 @@ class FessModel with _$FessModel {
   const FessModel._();
   @JsonSerializable(explicitToJson: true)
   factory FessModel({
-    required String title,
-    required String description,
+    required String? title,
+    required String? description,
     required String icon,
   }) = _FessModel;
 

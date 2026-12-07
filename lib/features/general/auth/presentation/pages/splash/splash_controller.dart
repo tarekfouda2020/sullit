@@ -3,6 +3,11 @@
 part of 'splash_imports.dart';
 
 class SplashController {
+
+
+  bool _isCountryAvailable = true;
+
+
   Future<void> initScreen(BuildContext context) async {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getUserCurrentLocation(context);
@@ -10,51 +15,65 @@ class SplashController {
   }
 
   Future<void> getUserCurrentLocation(BuildContext context) async {
-    await updateLang(context);
+     updateLang(context);
+    await fetchLocationIqKey();
     final locationService = getIt<LocationService>();
     final granted = await locationService.requestWhenInUsePermission();
     if (granted) {
-      try {
-        final loc = await locationService.getCurrentLocation();
-        if (loc != null) {
-          locationService.setUserLocation(loc);
-          await locationService.setCountryCode();
-          fetchCurrency();
-          await checkCountryAvailability();
-        }
-      } catch (e) {
-        log("error is =>>>>>>> $e ========");
+      final loc = await locationService.getCurrentLocation();
+      if (loc != null) {
+        locationService.setUserLocation(loc);
+        await locationService.setCountryCode(saveData: false);
+        await checkCountryAvailability();
+        fetchCurrency();
+      }else{
+        GlobalState.instance.set(GlobalStateKeys.isCountryAvailable, false);
+        // GlobalState.instance.set(GlobalStateKeys.countryCode, "AE");
+        // GlobalState.instance.set(GlobalStateKeys.currencySymbol, "AED");
       }
+    }else{
+      CustomToast.showSimpleToast(msg: "App need your location to work properly");
+      GlobalState.instance.set(GlobalStateKeys.isCountryAvailable, false);
     }
     if (!context.mounted) return;
     manipulateSaveData(context);
   }
 
+  /// remote LocationIQ key first: location calls below depend on it.
+  /// any failure keeps the bundled key
+  Future<void> fetchLocationIqKey() async {
+    final result = await FirebaseRtdbHelper.instance.getLocationIqKey();
+    result.fold(
+      (failure) => log("iq key: keeping bundled value"),
+      (key) => LocationIqHelper.instance.setKey(key),
+    );
+  }
+
   Future<void> checkCountryAvailability() async {
-    final countryCode = GlobalState.instance.get(GlobalStateKeys.countryCode) as String?;
-
-    if (countryCode == null || countryCode.isEmpty) return;
-
-    try {
-      final isAvailable = await IsCountryAvailable().call(countryCode);
-
-      if (isAvailable != null) {
-        GlobalState.instance.set(GlobalStateKeys.isCountryAvailable, isAvailable);
-        log("country=$countryCode available=$isAvailable");
-      }
-    } catch (e, s) {
-      log("country availability error: $e\n$s");
+    var code = getIt<LocationService>().currentCountryCode;
+    // var code = "CA";
+    final isAvailable = await IsCountryAvailable().call(code).then((value) => _isCountryAvailable = value);
+    GlobalState.instance.set(GlobalStateKeys.isCountryAvailable, isAvailable);
+    if(isAvailable){
+      GlobalState.instance.set(GlobalStateKeys.isCountryAvailable, isAvailable);
+      GlobalState.instance.set(GlobalStateKeys.countryCode, code);
     }
+    log("country=$code available=$isAvailable");
   }
 
   Future<void> fetchCurrency() async {
-    try {
-      final symbol = await GetCurrency().call(NoParams());
-      if (symbol != null && symbol.isNotEmpty) {
-        GlobalState.instance.set(GlobalStateKeys.currencySymbol, symbol);
+    if(_isCountryAvailable){
+      try {
+        final symbol = await GetCurrency().call(NoParams());
+        if (symbol != null && symbol.isNotEmpty) {
+          GlobalState.instance.set(GlobalStateKeys.currencySymbol, symbol);
+        }else{
+          /// default currency
+          GlobalState.instance.set(GlobalStateKeys.currencySymbol, "AED");
+        }
+      } catch (e, s) {
+        log("currency error: $e\n$s");
       }
-    } catch (e, s) {
-      log("currency error: $e\n$s");
     }
   }
 

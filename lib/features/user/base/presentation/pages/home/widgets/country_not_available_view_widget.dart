@@ -30,7 +30,9 @@ class CountryNotAvailableView extends StatelessWidget {
               Text(
                 tr("notAvailableInYourCountry"),
                 textAlign: TextAlign.center,
-                style: AppTextStyle.s20_w700(color: context.colors.black),
+                style: AppTextStyle.s20_w700(color: context.colors.black).copyWith(
+                  height: 1.2
+                ),
               ),
             ],
           ),

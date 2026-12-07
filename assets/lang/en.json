@@ -658,6 +658,7 @@
   "trackOrderComingSoon": "Track Order feature coming soon!",
   "chooseRegion": "Choose Country",
   "searchCountryNameCode": "Search country name, code",
+  "noResults": "No results found",
   "subscribedSuccess": "You have successfully subscribed",
   "selectMembership": "Please Select a membership",
   "selectLocationOnMap": "Select location on map",
@@ -675,7 +676,7 @@
   "pick": "Pick",
   "saveLocation": "Save location",
   "checkout": "check out",
-  "countryLocation": "Please select location inside UAE",
+  "countryLocation": "Please select a location inside your country",
   "locationPermissionRequired": "Location permission is required. Please enable it in app settings to continue.",
   "allowReplacement": "Allowing product replacements if any items become unavailable during processing",
   "delivery_time_alert": "Due to time is beyond 10pm, Delivery will be available the following morning.",
@@ -816,5 +817,7 @@
   "changeAddress": "Change address",
   "cartSellerCleared": "This seller cart will be cleared. Products are not available in the new branch.",
   "cartSellerMinAmount": "This seller needs a minimum order of ",
-  "cartAllSellersCleared": "Your cart will be empty. Products are not available in the changed branches. Please choose another address."
+  "cartAllSellersCleared": "Your cart will be empty. Products are not available in the changed branches. Please choose another address.",
+  "enterPostalCode": "Enter postal code",
+  "invalidPostalCode": "Invalid postal code for your country"
 }

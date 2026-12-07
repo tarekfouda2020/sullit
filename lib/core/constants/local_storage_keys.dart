@@ -18,4 +18,6 @@ class GlobalStateKeys {
   static String countryCode = "country_code";
   static String isCountryAvailable = "is_country_available";
   static String currencySymbol = "currency_symbol";
+  static String locationIqKey = "location_iq_key";
+  static String vipBannerClosed = "vip_banner_closed";
 }

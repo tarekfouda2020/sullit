@@ -13,6 +13,9 @@ class HttpRequestModel {
   bool? showLoader;
   bool refresh;
 
+  /// false = never read/write dio cache (also no stale fallback on errors).
+  final bool useCache;
+
   HttpRequestModel(
       {required this.url,
       required this.responseType,
@@ -22,5 +25,6 @@ class HttpRequestModel {
       this.toJsonFunc,
       this.showLoader,
       this.errorFunc,
-      this.refresh = true});
+      this.refresh = true,
+      this.useCache = true});
 }

@@ -7,12 +7,17 @@ class ApiNames {
   static const String url = "https://$domain/";
 
   ///staging
-   static const String domain = "staging.mushrifcoop.com";
+  //  static const String domain = "staging.mushrifcoop.com";
 
   ///production
-  //  static const String domain = "admin.mushrifcoop.com";
+   static const String domain = "admin.mushrifcoop.com";
 
   static const String iqUrl = "https://us1.locationiq.com/v1/";
+
+  static const String firebaseRtdbUrl =
+      "https://suliit-c5356-default-rtdb.europe-west1.firebasedatabase.app/";
+
+  static const String rtdbLocationIqKeyPath = "location/iq_key.json";
 
   static const String pusherAuthUrl = "${url}api/v4/broadcasting/auth";
 
@@ -170,7 +175,7 @@ class ApiNames {
 
   ///general
   static const String getLanguages = "settings/languages";
-  static const String getAvailableCountry = "countries";
+  static const String getAvailableCountry = "countries?marketplace_enabled=1";
   static const String currency = "currency";
 
   //tickets

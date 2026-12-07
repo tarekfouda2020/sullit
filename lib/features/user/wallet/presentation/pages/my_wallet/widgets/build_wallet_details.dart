@@ -56,9 +56,10 @@ class BuildWalletDetails extends StatelessWidget {
                       color: context.colors.black.withOpacity(0.6)),
                 ),
                 Gaps.vGap10,
-                Text(
-                  "${wallet.walletBalance} ${CurrencyHelper.symbol}",
-                  style: AppTextStyle.s24_w700(color: context.colors.primary),
+                DirhamPrice(
+                  amount: wallet.walletBalance,
+                  textStyle:
+                      AppTextStyle.s24_w700(color: context.colors.primary),
                 ),
               ],
             ),

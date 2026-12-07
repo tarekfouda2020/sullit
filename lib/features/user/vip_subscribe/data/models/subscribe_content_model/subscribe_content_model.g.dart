@@ -9,8 +9,8 @@ part of 'subscribe_content_model.dart';
 _$_SubscribeContentModel _$$_SubscribeContentModelFromJson(
         Map<String, dynamic> json) =>
     _$_SubscribeContentModel(
-      title: json['title'] as String,
-      description: json['description'] as String,
+      title: json['title'] as String?,
+      description: json['description'] as String?,
       icon: json['icon'] as String,
     );
 

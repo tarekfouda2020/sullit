@@ -35,6 +35,7 @@ _$_AddressModel _$$_AddressModelFromJson(Map<String, dynamic> json) =>
       stateName: json['state_name'] as String,
       cityName: json['city_name'] as String,
       selected: json['selected'] as bool? ?? false,
+      postalCode: json['postal_code'] as String?,
     );
 
 Map<String, dynamic> _$$_AddressModelToJson(_$_AddressModel instance) =>
@@ -60,4 +61,5 @@ Map<String, dynamic> _$$_AddressModelToJson(_$_AddressModel instance) =>
       'state_name': instance.stateName,
       'city_name': instance.cityName,
       'selected': instance.selected,
+      'postal_code': instance.postalCode,
     };

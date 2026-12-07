@@ -61,12 +61,14 @@ class ImplBaseDataSources extends BaseDataSources {
       url: ApiNames.getAvailableCountry,
       requestMethod: RequestMethod.get,
       responseType: ResType.list,
+      refresh: true,
+      useCache: false,
       toJsonFunc: (json) => List<CountryModel>.from(
         json.map((e) => CountryModel.fromJson(e)),
       ),
       responseKey: (data) => data["data"],
     );
-    return await GenericHttpImpl<List<CountryModel>>().call(model);
+    return await GenericHttpImpl<List<CountryModel>>()(model);
   }
 
   @override

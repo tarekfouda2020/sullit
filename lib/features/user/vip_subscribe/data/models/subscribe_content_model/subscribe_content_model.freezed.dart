@@ -21,8 +21,8 @@ SubscribeContentModel _$SubscribeContentModelFromJson(
 
 /// @nodoc
 mixin _$SubscribeContentModel {
-  String get title => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
+  String? get title => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -37,7 +37,7 @@ abstract class $SubscribeContentModelCopyWith<$Res> {
           $Res Function(SubscribeContentModel) then) =
       _$SubscribeContentModelCopyWithImpl<$Res, SubscribeContentModel>;
   @useResult
-  $Res call({String title, String description, String icon});
+  $Res call({String? title, String? description, String icon});
 }
 
 /// @nodoc
@@ -54,19 +54,19 @@ class _$SubscribeContentModelCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? title = null,
-    Object? description = null,
+    Object? title = freezed,
+    Object? description = freezed,
     Object? icon = null,
   }) {
     return _then(_value.copyWith(
-      title: null == title
+      title: freezed == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
+              as String?,
+      description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       icon: null == icon
           ? _value.icon
           : icon // ignore: cast_nullable_to_non_nullable
@@ -83,7 +83,7 @@ abstract class _$$_SubscribeContentModelCopyWith<$Res>
       __$$_SubscribeContentModelCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String title, String description, String icon});
+  $Res call({String? title, String? description, String icon});
 }
 
 /// @nodoc
@@ -97,19 +97,19 @@ class __$$_SubscribeContentModelCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? title = null,
-    Object? description = null,
+    Object? title = freezed,
+    Object? description = freezed,
     Object? icon = null,
   }) {
     return _then(_$_SubscribeContentModel(
-      title: null == title
+      title: freezed == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
+              as String?,
+      description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       icon: null == icon
           ? _value.icon
           : icon // ignore: cast_nullable_to_non_nullable
@@ -130,9 +130,9 @@ class _$_SubscribeContentModel extends _SubscribeContentModel {
       _$$_SubscribeContentModelFromJson(json);
 
   @override
-  final String title;
+  final String? title;
   @override
-  final String description;
+  final String? description;
   @override
   final String icon;
 
@@ -173,8 +173,8 @@ class _$_SubscribeContentModel extends _SubscribeContentModel {
 
 abstract class _SubscribeContentModel extends SubscribeContentModel {
   factory _SubscribeContentModel(
-      {required final String title,
-      required final String description,
+      {required final String? title,
+      required final String? description,
       required final String icon}) = _$_SubscribeContentModel;
   _SubscribeContentModel._() : super._();
 
@@ -182,9 +182,9 @@ abstract class _SubscribeContentModel extends SubscribeContentModel {
       _$_SubscribeContentModel.fromJson;
 
   @override
-  String get title;
+  String? get title;
   @override
-  String get description;
+  String? get description;
   @override
   String get icon;
   @override

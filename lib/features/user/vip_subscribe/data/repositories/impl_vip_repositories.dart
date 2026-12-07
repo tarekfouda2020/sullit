@@ -53,8 +53,7 @@ class ImplVipSubscribe extends VipRepositories with ModelToDomain {
   }
 
   @override
-  Future<Either<Failure, SubscribeContentDomainModel>> getSubscriptionContent(
-      bool param) async {
+  Future<Either<Failure, SubscribeContentDomainModel>> getSubscriptionContent(bool param) async {
     var result = await _dataSource.getSubscriptionContent(param);
     return toDomainResult<SubscribeContentDomainModel, SubscribeContentModel>(
         result);

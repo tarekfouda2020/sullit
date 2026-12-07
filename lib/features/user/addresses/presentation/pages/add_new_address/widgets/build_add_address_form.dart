@@ -41,24 +41,23 @@ class BuildAddAddressForm extends StatelessWidget {
           ),
           LocationFieldsWidget(controller: controller),
           UnitFieldsWidget(controller: controller),
-          // BuildInputLabel(
-          //   label: tr("postalCode"),
-          // ),
-          // GenericTextField(
-          //   controller: controller.postalCodeController,
-          //   fieldTypes: FieldTypes.normal,
-          //   type: TextInputType.text,
-          //   fillColor: context.colors.white,
-          //   action: TextInputAction.next,
-          //   validate: (value) => value?.validateEmpty(),
-          //   hint: tr("postalCode"),
-          //   margin: Dimens.paddingVertical10PX,
-          // ),
+          BuildInputLabel(
+            label: tr("postalCode"),
+          ),
+          GenericTextField(
+            controller: controller.postalCodeController,
+            fieldTypes: FieldTypes.normal,
+            type: TextInputType.text,
+            fillColor: context.colors.white,
+            action: TextInputAction.next,
+            validate: (value) => PostalCodeHelper.validate(value),
+            hint: tr("enterPostalCode"),
+            margin: Dimens.paddingVertical10PX,
+          ),
           BuildInputLabel(
             label: tr("phoneNumber"),
           ),
-          BlocBuilder<GenericBloc<package.Country?>,
-              GenericState<package.Country?>>(
+          BlocBuilder<GenericBloc<CountryCode?>, GenericState<CountryCode?>>(
             bloc: controller.countryCodeCubit,
             builder: (context, state) {
               return GenericTextField(
@@ -66,12 +65,12 @@ class BuildAddAddressForm extends StatelessWidget {
                 fieldTypes: FieldTypes.normal,
                 type: TextInputType.number,
                 action: TextInputAction.done,
-                validate: (value) => value?.isValidUAEPhone(value),
+                validate: (value) => value?.isValidPhoneForCountry(state.data?.code),
                 onSubmit: () => controller.addNewAddress(context),
                 // validate: (value) => value?.validatePhone(),
                 hint: tr("phoneNumber"),
                 margin: Dimens.paddingVertical10PX,
-                prefixIcon: PhoneFieldPrefixWidget(
+                prefixIcon: CountryCodePrefixWidget(
                   countryCubit: controller.countryCodeCubit,
                 ),
               );

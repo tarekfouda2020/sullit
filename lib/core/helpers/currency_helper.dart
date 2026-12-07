@@ -6,7 +6,7 @@ import 'package:intl/intl.dart';
 /// Helper class for formatting currency values with UAE Dirham symbol
 class CurrencyHelper {
   static String get symbol =>
-      (GlobalState.instance.get(GlobalStateKeys.currencySymbol) as String?) ?? '';
+      (GlobalState.instance.get(GlobalStateKeys.currencySymbol) as String?) ?? 'AED';
 
   static const String dirhamSymbol = '\ue001';
 
@@ -110,58 +110,5 @@ class CurrencyHelper {
         .replaceAll('د.إ', symbol)
         .replaceAll('AED', symbol)
         .replaceAll('د.إ', symbol);
-  }
-}
-
-/// Extension for easy currency formatting on double values
-extension CurrencyFormatting on double {
-  /// Format as Dirham currency
-  String toDirham({
-    bool showDecimals = true,
-    int decimalPlaces = 2,
-    bool useAlternativeSymbol = false,
-    String locale = 'en_AE',
-  }) {
-    return CurrencyHelper.formatCurrency(
-      this,
-      showDecimals: showDecimals,
-      decimalPlaces: decimalPlaces,
-      useAlternativeSymbol: useAlternativeSymbol,
-      locale: locale,
-    );
-  }
-
-  /// Format as Dirham currency with custom symbol
-  String toCurrencyWithSymbol(
-    String symbol, {
-    bool showDecimals = true,
-    int decimalPlaces = 2,
-    String locale = 'en_AE',
-  }) {
-    return CurrencyHelper.formatCurrencyWithSymbol(
-      this,
-      symbol: symbol,
-      showDecimals: showDecimals,
-      decimalPlaces: decimalPlaces,
-      locale: locale,
-    );
-  }
-}
-
-/// Extension for easy currency formatting on int values
-extension IntCurrencyFormatting on int {
-  /// Format as Dirham currency
-  String toDirham({
-    bool showDecimals = false,
-    bool useAlternativeSymbol = false,
-    String locale = 'en_AE',
-  }) {
-    return CurrencyHelper.formatCurrency(
-      toDouble(),
-      showDecimals: showDecimals,
-      decimalPlaces: 0,
-      useAlternativeSymbol: useAlternativeSymbol,
-      locale: locale,
-    );
   }
 }

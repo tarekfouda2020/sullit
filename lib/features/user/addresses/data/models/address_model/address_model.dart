@@ -37,6 +37,7 @@ class AddressModel extends BaseApiModel<AddressDomainModel>
     @JsonKey(name: "state_name") required String stateName,
     @JsonKey(name: "city_name") required String cityName,
     @JsonKey(name: "selected", defaultValue: false) bool? selected,
+    @JsonKey(name: "postal_code") String? postalCode,
   }) = _AddressModel;
 
   factory AddressModel.fromJson(Map<String, dynamic> json) =>
@@ -51,7 +52,7 @@ class AddressModel extends BaseApiModel<AddressDomainModel>
         country: country?.toDomainModel(),
         state: state?.toDomainModel(),
         city: city?.toDomainModel(),
-        // postalCode: postalCode,
+        postalCode: postalCode,
         phone: phone,
         fullPhone: fullPhone,
         countryCode: countryCode,

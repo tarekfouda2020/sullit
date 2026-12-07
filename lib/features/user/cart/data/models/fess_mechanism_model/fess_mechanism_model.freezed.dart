@@ -20,7 +20,7 @@ FessMechanismModel _$FessMechanismModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$FessMechanismModel {
-  String get title => throw _privateConstructorUsedError;
+  String? get title => throw _privateConstructorUsedError;
   FessModel get delivery => throw _privateConstructorUsedError;
   FessModel get service => throw _privateConstructorUsedError;
   FessModel get technology => throw _privateConstructorUsedError;
@@ -39,7 +39,7 @@ abstract class $FessMechanismModelCopyWith<$Res> {
       _$FessMechanismModelCopyWithImpl<$Res, FessMechanismModel>;
   @useResult
   $Res call(
-      {String title,
+      {String? title,
       FessModel delivery,
       FessModel service,
       FessModel technology,
@@ -64,17 +64,17 @@ class _$FessMechanismModelCopyWithImpl<$Res, $Val extends FessMechanismModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? title = null,
+    Object? title = freezed,
     Object? delivery = null,
     Object? service = null,
     Object? technology = null,
     Object? environment = null,
   }) {
     return _then(_value.copyWith(
-      title: null == title
+      title: freezed == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       delivery: null == delivery
           ? _value.delivery
           : delivery // ignore: cast_nullable_to_non_nullable
@@ -136,7 +136,7 @@ abstract class _$$_FessMechanismModelCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String title,
+      {String? title,
       FessModel delivery,
       FessModel service,
       FessModel technology,
@@ -163,17 +163,17 @@ class __$$_FessMechanismModelCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? title = null,
+    Object? title = freezed,
     Object? delivery = null,
     Object? service = null,
     Object? technology = null,
     Object? environment = null,
   }) {
     return _then(_$_FessMechanismModel(
-      title: null == title
+      title: freezed == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       delivery: null == delivery
           ? _value.delivery
           : delivery // ignore: cast_nullable_to_non_nullable
@@ -210,7 +210,7 @@ class _$_FessMechanismModel extends _FessMechanismModel {
       _$$_FessMechanismModelFromJson(json);
 
   @override
-  final String title;
+  final String? title;
   @override
   final FessModel delivery;
   @override
@@ -262,7 +262,7 @@ class _$_FessMechanismModel extends _FessMechanismModel {
 
 abstract class _FessMechanismModel extends FessMechanismModel {
   factory _FessMechanismModel(
-      {required final String title,
+      {required final String? title,
       required final FessModel delivery,
       required final FessModel service,
       required final FessModel technology,
@@ -273,7 +273,7 @@ abstract class _FessMechanismModel extends FessMechanismModel {
       _$_FessMechanismModel.fromJson;
 
   @override
-  String get title;
+  String? get title;
   @override
   FessModel get delivery;
   @override
@@ -294,8 +294,8 @@ FessModel _$FessModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$FessModel {
-  String get title => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
+  String? get title => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
   String get icon => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -309,7 +309,7 @@ abstract class $FessModelCopyWith<$Res> {
   factory $FessModelCopyWith(FessModel value, $Res Function(FessModel) then) =
       _$FessModelCopyWithImpl<$Res, FessModel>;
   @useResult
-  $Res call({String title, String description, String icon});
+  $Res call({String? title, String? description, String icon});
 }
 
 /// @nodoc
@@ -325,19 +325,19 @@ class _$FessModelCopyWithImpl<$Res, $Val extends FessModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? title = null,
-    Object? description = null,
+    Object? title = freezed,
+    Object? description = freezed,
     Object? icon = null,
   }) {
     return _then(_value.copyWith(
-      title: null == title
+      title: freezed == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
+              as String?,
+      description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       icon: null == icon
           ? _value.icon
           : icon // ignore: cast_nullable_to_non_nullable
@@ -353,7 +353,7 @@ abstract class _$$_FessModelCopyWith<$Res> implements $FessModelCopyWith<$Res> {
       __$$_FessModelCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String title, String description, String icon});
+  $Res call({String? title, String? description, String icon});
 }
 
 /// @nodoc
@@ -367,19 +367,19 @@ class __$$_FessModelCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? title = null,
-    Object? description = null,
+    Object? title = freezed,
+    Object? description = freezed,
     Object? icon = null,
   }) {
     return _then(_$_FessModel(
-      title: null == title
+      title: freezed == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
+              as String?,
+      description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       icon: null == icon
           ? _value.icon
           : icon // ignore: cast_nullable_to_non_nullable
@@ -400,9 +400,9 @@ class _$_FessModel extends _FessModel {
       _$$_FessModelFromJson(json);
 
   @override
-  final String title;
+  final String? title;
   @override
-  final String description;
+  final String? description;
   @override
   final String icon;
 
@@ -442,8 +442,8 @@ class _$_FessModel extends _FessModel {
 
 abstract class _FessModel extends FessModel {
   factory _FessModel(
-      {required final String title,
-      required final String description,
+      {required final String? title,
+      required final String? description,
       required final String icon}) = _$_FessModel;
   _FessModel._() : super._();
 
@@ -451,9 +451,9 @@ abstract class _FessModel extends FessModel {
       _$_FessModel.fromJson;
 
   @override
-  String get title;
+  String? get title;
   @override
-  String get description;
+  String? get description;
   @override
   String get icon;
   @override

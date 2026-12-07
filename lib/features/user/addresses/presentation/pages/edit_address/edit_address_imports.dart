@@ -1,9 +1,6 @@
+import 'package:fl_country_code_picker/fl_country_code_picker.dart';
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter_tdd/core/helpers/country_picker_helper.dart';
 import 'package:flutter_tdd/core/helpers/location_service.dart';
-import 'package:flutter_tdd/core/package/country_calling_code_picker-2.0.1/lib/country.dart'
-    as package;
-import 'package:flutter_tdd/core/package/country_calling_code_picker-2.0.1/lib/functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

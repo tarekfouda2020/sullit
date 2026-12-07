@@ -149,16 +149,19 @@ class BuildEditAddressForm extends StatelessWidget {
             validate: (value) => validateDropDown(value),
             selectedItem: controller.addressTypeModel,
           ),
-          // GenericTextField(
-          //   controller: controller.postalCodeController,
-          //   fieldTypes: FieldTypes.normal,
-          //   type: TextInputType.text,
-          //   fillColor: context.colors.white,
-          //   margin: Dimens.paddingVertical10PX,
-          //   action: TextInputAction.next,
-          //   validate: (value) => value?.validateEmpty(),
-          //   label: tr("postalCode"),
-          // ),
+          BuildInputLabel(
+            label: tr("postalCode"),
+          ),
+          GenericTextField(
+            controller: controller.postalCodeController,
+            fieldTypes: FieldTypes.normal,
+            type: TextInputType.text,
+            fillColor: context.colors.white,
+            action: TextInputAction.next,
+            validate: (value) => PostalCodeHelper.validate(value),
+            hint: tr("enterPostalCode"),
+            margin: Dimens.paddingVertical10PX,
+          ),
 
           // BlocBuilder<GenericBloc<package.Country?>, GenericState<package.Country?>>(
           //   bloc: controller.countryCodeCubit,
@@ -189,7 +192,7 @@ class BuildEditAddressForm extends StatelessWidget {
           //             type: TextInputType.number,
           //             action: TextInputAction.done,
           //             validate: (value) =>
-          //                 ((state.data?.callingCode ?? "") + (value ?? ""))
+          //                 ((state.data?.dialCode ?? "") + (value ?? ""))
           //                     .validatePhone(),
           //             label: tr("phone"),
           //             margin: Dimens.paddingVertical10PX,
@@ -243,8 +246,8 @@ class BuildEditAddressForm extends StatelessWidget {
           ),
           BlocProvider.value(
             value: controller.countryCodeCubit,
-            child: BlocBuilder<GenericBloc<package.Country?>,
-                GenericState<package.Country?>>(
+            child: BlocBuilder<GenericBloc<CountryCode?>,
+                GenericState<CountryCode?>>(
               builder: (context, state) {
                 return GenericTextField(
                   controller: controller.phoneController,
@@ -253,12 +256,12 @@ class BuildEditAddressForm extends StatelessWidget {
                   type: TextInputType.number,
                   action: TextInputAction.done,
                   validate: (value) =>
-                      ((state.data?.callingCode ?? "") + (value ?? ""))
+                      ((state.data?.dialCode ?? "") + (value ?? ""))
                           .validatePhone(),
                   // validate: (value) => value?.validatePhone(),
                   hint: tr("phoneNumber"),
                   margin: Dimens.paddingVertical10PX,
-                  prefixIcon: PhoneFieldPrefixWidget(
+                  prefixIcon: CountryCodePrefixWidget(
                     countryCubit: controller.countryCodeCubit,
                   ),
                 );

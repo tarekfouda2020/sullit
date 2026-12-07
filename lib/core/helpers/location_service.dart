@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:flutter_tdd/core/constants/app_constants.dart';
 import 'package:flutter_tdd/core/helpers/di.dart';
 import 'package:flutter_tdd/core/helpers/location_iq_helper.dart';
 import 'package:flutter_tdd/core/helpers/psermission_services.dart';
@@ -25,17 +26,25 @@ class LocationService {
 
   LatLng? get userLocation => _userLocation;
 
+  String currentCountryCode = "";
+
 
   Future<void> setUserLocation(LatLng location) async {
     _userLocation = location;
     GlobalState.instance.set(GlobalStateKeys.userLocation, location);
   }
 
-  Future<void> setCountryCode()async{
+  Future<void> setCountryCode({bool saveData = true})async{
     String? code = await resolveCountryCode();
     log("resolved country code => $code");
-    if (code != null) {
-      GlobalState.instance.set(GlobalStateKeys.countryCode, code);
+
+    /// resolve failed (LocationIQ down) -> UAE is the default
+    code ??= AppConstants.uaeCountryCode;
+    if (code.isNotEmpty) {
+      currentCountryCode = code;
+     if(saveData){
+       GlobalState.instance.set(GlobalStateKeys.countryCode, code);
+     }
     }
   }
 

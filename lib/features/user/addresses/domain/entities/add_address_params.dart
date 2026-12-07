@@ -4,7 +4,7 @@ class AddAddressParams {
   String address;
   String addressType;
 
-  // String postalCode;
+  String? postalCode;
   int? countryId;
   String stateId;
   String cityId;
@@ -19,7 +19,7 @@ class AddAddressParams {
   AddAddressParams(
       {required this.address,
       required this.addressType,
-      // required this.postalCode,
+      this.postalCode,
       this.countryId,
       required this.stateId,
       required this.cityId,
@@ -33,7 +33,7 @@ class AddAddressParams {
 
   Map<String, dynamic> toJson() => {
         "address": address,
-        // "postal_code": postalCode,
+        if (postalCode?.isNotEmpty ?? false) "postal_code": postalCode,
         if (countryId != null) "country_id": countryId,
         "state_name": stateId,
         "city_name": cityId,

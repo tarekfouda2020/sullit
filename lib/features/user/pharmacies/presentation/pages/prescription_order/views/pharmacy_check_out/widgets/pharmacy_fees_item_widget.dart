@@ -24,12 +24,12 @@ class PharmacyFeesItemWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                model.title,
+                model.title ?? "",
                 style: AppTextStyle.s18_w500(color: context.colors.black),
               ),
               Gaps.vGap15,
               Text(
-                model.description,
+                model.description ?? "",
                 style: AppTextStyle.s15_w500(color: context.colors.gray)
                     .copyWith(height: 1.3),
               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/constants/app_constants.dart';
 import 'package:flutter_tdd/core/helpers/currency_helper.dart';
 import 'package:flutter_tdd/core/extensions/string_helper_extension.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
@@ -71,13 +72,19 @@ class DirhamCurrencySymbol extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final apiSymbol = CurrencyHelper.symbol;
-    if (apiSymbol.isNotEmpty) {
-      return Text(
-        apiSymbol,
-        style: textStyle ?? AppTextStyle.s16_w400(color: context.colors.primary),
-      );
+    /// outside UAE -> dashboard currency symbol kept in GlobalState
+    if (!AppConstants.isUAE) {
+      final apiSymbol = CurrencyHelper.symbol;
+      if (apiSymbol.isNotEmpty) {
+        return Text(
+          apiSymbol,
+          style:
+              textStyle ?? AppTextStyle.s16_w400(color: context.colors.primary),
+        );
+      }
     }
+
+    /// inside UAE -> legacy dirham glyph
     return Transform.translate(
       offset: Offset(0, currencyOffset ?? 1),
       child: Text(
@@ -106,17 +113,19 @@ extension DirhamTextExtension on Text {
     TextStyle? symbolStyle,
     double? currencyOffset,
   }) {
+    final Widget symbolWidget = DirhamCurrencySymbol(
+      useAlternativeSymbol: useAlternativeSymbol,
+      textStyle: symbolStyle ?? style,
+      currencyOffset: currencyOffset,
+    );
+
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: [
-        this,
-        Gaps.hGap2,
-        DirhamCurrencySymbol(
-          useAlternativeSymbol: useAlternativeSymbol,
-          textStyle: symbolStyle ?? style,
-          currencyOffset: currencyOffset,
-        ),
-      ],
+
+      /// UAE -> symbol then amount. outside UAE -> amount then symbol
+      children: AppConstants.isUAE
+          ? [symbolWidget, Gaps.hGap2, this]
+          : [this, Gaps.hGap2, symbolWidget],
     );
   }
 }

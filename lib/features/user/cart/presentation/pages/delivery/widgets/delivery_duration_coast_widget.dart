@@ -7,6 +7,7 @@ class DeliveryDurationCoastWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Visibility(
+      visible: shipping.delivery!=null,
       child: Container(
         margin: Dimens.paddingVertical10PX,
         padding: Dimens.paddingAll15PX,

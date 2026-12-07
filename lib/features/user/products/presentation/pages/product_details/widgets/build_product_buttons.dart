@@ -59,18 +59,12 @@ class BuildProductButtons extends StatelessWidget {
                         BlocBuilder<GenericBloc<int>, GenericState<int>>(
                           bloc: controller.qtyCubit,
                           builder: (context, state) {
-                            return Row(
-                              children: [
-                                Text(
-                                  controller.getTotalPrice().toString(),
-                                  style: AppTextStyle.s14_w600(color: context.colors.primary),
-                                ),
-                                Gaps.hGap6,
-                                Text(
-                                  CurrencyHelper.symbol,
-                                  style: AppTextStyle.s14_w600(color: context.colors.primary),
-                                ),
-                              ],
+                            return DirhamPrice(
+                              amount: controller.getTotalPrice().toString(),
+                              textStyle: AppTextStyle.s14_w600(
+                                  color: context.colors.primary),
+                              currencyStyle: AppTextStyle.s14_w600(
+                                  color: context.colors.primary),
                             );
 
                             // DirhamPrice(

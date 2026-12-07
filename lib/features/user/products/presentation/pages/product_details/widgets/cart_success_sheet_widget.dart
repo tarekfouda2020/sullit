@@ -103,18 +103,12 @@ class _CartSuccessSheetWidgetState extends State<CartSuccessSheetWidget> {
                                 // ).withDirhamSymbol(
                                 //     symbolStyle: AppTextStyle.s20_w300(
                                 //         color: context.colors.white)),
-                                Row(
-                                  children: [
-                                    Text(
-                                      state.data.subTotal ?? "",
-                                      style: AppTextStyle.s18_w700(color: context.colors.white),
-                                    ),
-                                    Gaps.hGap6,
-                                    Text(
-                                      CurrencyHelper.symbol,
-                                      style: AppTextStyle.s20_w500(color: context.colors.white),
-                                    ),
-                                  ],
+                                DirhamPrice(
+                                  amount: state.data.subTotal ?? "",
+                                  textStyle: AppTextStyle.s18_w700(
+                                      color: context.colors.white),
+                                  currencyStyle: AppTextStyle.s20_w500(
+                                      color: context.colors.white),
                                 ),
                               ],
                             ),
