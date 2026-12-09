@@ -790,6 +790,7 @@
   "haveAPrescriptionGetStarted": "Have a prescription?  Get Started",
   "uploadNow": "Upload Now  ",
   "areYouAtStore": "Are you at {store} Store?",
+  "mustBeInsideStoreForInStoreShopping": "You should be inside the store to activate in-store shopping",
   "uploadPrescription": "Upload Prescription",
   "uploadPrescriptionSubtitle": "Upload medical prescription during checkout",
   "healthInsurance": "Health Insurance",

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tdd/core/constants/dimens.dart';
+import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:photo_view/photo_view.dart';
 
 class ImageZoom extends StatefulWidget {
@@ -32,8 +33,15 @@ class _ImageZoomState extends State<ImageZoom> {
       body: Container(
         alignment: Alignment.center,
         child: PhotoView(
+          loadingBuilder: (context, event) => Center(
+            child: CircularProgressIndicator.adaptive(
+              backgroundColor: context.colors.primary,
+            ),
+          ),
           backgroundDecoration: const BoxDecoration(color: Colors.black87),
-          imageProvider: NetworkImage(widget.image),
+          imageProvider: NetworkImage(
+              widget.image,
+          ),
         ),
       ),
     );

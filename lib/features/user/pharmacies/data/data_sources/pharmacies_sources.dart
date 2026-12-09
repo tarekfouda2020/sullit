@@ -28,7 +28,7 @@ abstract class PharmaciesSources {
   Future<Either<Failure, List<ShopCategoryModel>>> getShopCategories(
       ShopCategoryParams param);
 
-  Future<Either<Failure, ShopModel>> getShopDetails(ShopIdParams param);
+  Future<Either<Failure, ShopDataModel>> getShopDetails(ShopIdParams param);
 
   Future<Either<Failure, List<PharmacyShippingModel>>> getPharmacyShippingInfo(PharamcyShippingInfoParams param);
 

@@ -51,7 +51,7 @@ class SplashController {
 
   Future<void> checkCountryAvailability() async {
     var code = getIt<LocationService>().currentCountryCode;
-    // var code = "CA";
+    // var code = "AE";
     final isAvailable = await IsCountryAvailable().call(code).then((value) => _isCountryAvailable = value);
     GlobalState.instance.set(GlobalStateKeys.isCountryAvailable, isAvailable);
     if(isAvailable){

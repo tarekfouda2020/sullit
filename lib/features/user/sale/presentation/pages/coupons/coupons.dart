@@ -87,21 +87,22 @@ class _CouponsState extends State<Coupons> with TickerProviderStateMixin {
               ],
             ),
           )
-        : Visibility(
-            visible: !context.isShareHolder,
-            replacement: Scaffold(
-              appBar: DefaultAppBar(
-                title: tr("offers"),
-                showBack: false,
-                bgColor: context.colors.white,
-                size: 40,
-              ),
-              body: const BuildEmptyDataView(),
-            ),
-            child: context.isAuth
-                ?const MembershipSubscribe(showAppBar: false)
-                : const BuildAuthDialog(),
-
-    );
+        : context.isAuth
+            ? Visibility(
+                visible: !context.isShareHolder,
+                replacement: Scaffold(
+                  appBar: DefaultAppBar(
+                    title: tr("offers"),
+                    showBack: false,
+                    bgColor: context.colors.white,
+                    size: 40,
+                  ),
+                  body: const BuildEmptyDataView(),
+                ),
+                child: const MembershipSubscribe(showAppBar: false),
+              )
+            : CouponsLoginRequiredView(
+                homeController: widget.homeController,
+              );
   }
 }

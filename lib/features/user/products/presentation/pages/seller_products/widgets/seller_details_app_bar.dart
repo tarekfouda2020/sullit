@@ -59,11 +59,18 @@ class SellerDetailsAppBar extends StatelessWidget {
                 child: shop == null
                     ? const InStoreShoppingBannerShimmerWidget()
                     : shop.supportsInStoreShopping
-                        ? InStoreShoppingBanner(
-                            onTap: () =>
-                                controller.routeToInstoreShopping(context),
-                            storeName: shop.name ?? "",
-                            image: shop.logo ?? "",
+                        ? Opacity(
+                            opacity: shop.nearbyInStoreShop ? 1 : 0.5,
+                            child: SellerInStoreShoppingBanner(
+                              onTap: shop.nearbyInStoreShop
+                                  ? () {
+                                      controller
+                                          .routeToInstoreShopping(context);
+                                    }
+                                  : null,
+                              storeName: shop.name ?? "",
+                              image: shop.logo ?? "",
+                            ),
                           )
                         : const SizedBox.shrink(),
               ),

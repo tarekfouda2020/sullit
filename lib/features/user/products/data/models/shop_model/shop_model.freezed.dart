@@ -14,6 +14,187 @@ T _$identity<T>(T value) => value;
 final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
 
+ShopDataModel _$ShopDataModelFromJson(Map<String, dynamic> json) {
+  return _ShopDataModel.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ShopDataModel {
+  ShopModel get shop => throw _privateConstructorUsedError;
+  @JsonKey(name: 'nearby_in_store_shop')
+  bool? get nearbyInStoreShop => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $ShopDataModelCopyWith<ShopDataModel> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ShopDataModelCopyWith<$Res> {
+  factory $ShopDataModelCopyWith(
+          ShopDataModel value, $Res Function(ShopDataModel) then) =
+      _$ShopDataModelCopyWithImpl<$Res, ShopDataModel>;
+  @useResult
+  $Res call(
+      {ShopModel shop,
+      @JsonKey(name: 'nearby_in_store_shop') bool? nearbyInStoreShop});
+
+  $ShopModelCopyWith<$Res> get shop;
+}
+
+/// @nodoc
+class _$ShopDataModelCopyWithImpl<$Res, $Val extends ShopDataModel>
+    implements $ShopDataModelCopyWith<$Res> {
+  _$ShopDataModelCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? shop = null,
+    Object? nearbyInStoreShop = freezed,
+  }) {
+    return _then(_value.copyWith(
+      shop: null == shop
+          ? _value.shop
+          : shop // ignore: cast_nullable_to_non_nullable
+              as ShopModel,
+      nearbyInStoreShop: freezed == nearbyInStoreShop
+          ? _value.nearbyInStoreShop
+          : nearbyInStoreShop // ignore: cast_nullable_to_non_nullable
+              as bool?,
+    ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $ShopModelCopyWith<$Res> get shop {
+    return $ShopModelCopyWith<$Res>(_value.shop, (value) {
+      return _then(_value.copyWith(shop: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$_ShopDataModelCopyWith<$Res>
+    implements $ShopDataModelCopyWith<$Res> {
+  factory _$$_ShopDataModelCopyWith(
+          _$_ShopDataModel value, $Res Function(_$_ShopDataModel) then) =
+      __$$_ShopDataModelCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {ShopModel shop,
+      @JsonKey(name: 'nearby_in_store_shop') bool? nearbyInStoreShop});
+
+  @override
+  $ShopModelCopyWith<$Res> get shop;
+}
+
+/// @nodoc
+class __$$_ShopDataModelCopyWithImpl<$Res>
+    extends _$ShopDataModelCopyWithImpl<$Res, _$_ShopDataModel>
+    implements _$$_ShopDataModelCopyWith<$Res> {
+  __$$_ShopDataModelCopyWithImpl(
+      _$_ShopDataModel _value, $Res Function(_$_ShopDataModel) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? shop = null,
+    Object? nearbyInStoreShop = freezed,
+  }) {
+    return _then(_$_ShopDataModel(
+      shop: null == shop
+          ? _value.shop
+          : shop // ignore: cast_nullable_to_non_nullable
+              as ShopModel,
+      nearbyInStoreShop: freezed == nearbyInStoreShop
+          ? _value.nearbyInStoreShop
+          : nearbyInStoreShop // ignore: cast_nullable_to_non_nullable
+              as bool?,
+    ));
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(explicitToJson: true)
+class _$_ShopDataModel extends _ShopDataModel {
+  const _$_ShopDataModel(
+      {required this.shop,
+      @JsonKey(name: 'nearby_in_store_shop') this.nearbyInStoreShop})
+      : super._();
+
+  factory _$_ShopDataModel.fromJson(Map<String, dynamic> json) =>
+      _$$_ShopDataModelFromJson(json);
+
+  @override
+  final ShopModel shop;
+  @override
+  @JsonKey(name: 'nearby_in_store_shop')
+  final bool? nearbyInStoreShop;
+
+  @override
+  String toString() {
+    return 'ShopDataModel(shop: $shop, nearbyInStoreShop: $nearbyInStoreShop)';
+  }
+
+  @override
+  bool operator ==(dynamic other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$_ShopDataModel &&
+            (identical(other.shop, shop) || other.shop == shop) &&
+            (identical(other.nearbyInStoreShop, nearbyInStoreShop) ||
+                other.nearbyInStoreShop == nearbyInStoreShop));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, shop, nearbyInStoreShop);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$_ShopDataModelCopyWith<_$_ShopDataModel> get copyWith =>
+      __$$_ShopDataModelCopyWithImpl<_$_ShopDataModel>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$_ShopDataModelToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ShopDataModel extends ShopDataModel {
+  const factory _ShopDataModel(
+      {required final ShopModel shop,
+      @JsonKey(name: 'nearby_in_store_shop')
+      final bool? nearbyInStoreShop}) = _$_ShopDataModel;
+  const _ShopDataModel._() : super._();
+
+  factory _ShopDataModel.fromJson(Map<String, dynamic> json) =
+      _$_ShopDataModel.fromJson;
+
+  @override
+  ShopModel get shop;
+  @override
+  @JsonKey(name: 'nearby_in_store_shop')
+  bool? get nearbyInStoreShop;
+  @override
+  @JsonKey(ignore: true)
+  _$$_ShopDataModelCopyWith<_$_ShopDataModel> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 ShopModel _$ShopModelFromJson(Map<String, dynamic> json) {
   return _ShopModel.fromJson(json);
 }
@@ -27,6 +208,8 @@ mixin _$ShopModel {
   bool? get hasBranches => throw _privateConstructorUsedError;
   @JsonKey(name: 'supports_in_store_shopping')
   bool? get supportsInStoreShopping => throw _privateConstructorUsedError;
+  @JsonKey(name: 'nearby_in_store_shop')
+  bool? get nearbyInStoreShop => throw _privateConstructorUsedError;
   @JsonKey(name: 'type')
   String get shopType => throw _privateConstructorUsedError;
   @JsonKey(name: 'type_label')
@@ -75,6 +258,7 @@ abstract class $ShopModelCopyWith<$Res> {
       @JsonKey(name: 'has_branches') bool? hasBranches,
       @JsonKey(name: 'supports_in_store_shopping')
       bool? supportsInStoreShopping,
+      @JsonKey(name: 'nearby_in_store_shop') bool? nearbyInStoreShop,
       @JsonKey(name: 'type') String shopType,
       @JsonKey(name: 'type_label') String shopTypeLabel,
       @JsonKey(name: 'is_open') bool? isOpen,
@@ -119,6 +303,7 @@ class _$ShopModelCopyWithImpl<$Res, $Val extends ShopModel>
     Object? userId = null,
     Object? hasBranches = freezed,
     Object? supportsInStoreShopping = freezed,
+    Object? nearbyInStoreShop = freezed,
     Object? shopType = null,
     Object? shopTypeLabel = null,
     Object? isOpen = freezed,
@@ -158,6 +343,10 @@ class _$ShopModelCopyWithImpl<$Res, $Val extends ShopModel>
       supportsInStoreShopping: freezed == supportsInStoreShopping
           ? _value.supportsInStoreShopping
           : supportsInStoreShopping // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      nearbyInStoreShop: freezed == nearbyInStoreShop
+          ? _value.nearbyInStoreShop
+          : nearbyInStoreShop // ignore: cast_nullable_to_non_nullable
               as bool?,
       shopType: null == shopType
           ? _value.shopType
@@ -276,6 +465,7 @@ abstract class _$$_ShopModelCopyWith<$Res> implements $ShopModelCopyWith<$Res> {
       @JsonKey(name: 'has_branches') bool? hasBranches,
       @JsonKey(name: 'supports_in_store_shopping')
       bool? supportsInStoreShopping,
+      @JsonKey(name: 'nearby_in_store_shop') bool? nearbyInStoreShop,
       @JsonKey(name: 'type') String shopType,
       @JsonKey(name: 'type_label') String shopTypeLabel,
       @JsonKey(name: 'is_open') bool? isOpen,
@@ -319,6 +509,7 @@ class __$$_ShopModelCopyWithImpl<$Res>
     Object? userId = null,
     Object? hasBranches = freezed,
     Object? supportsInStoreShopping = freezed,
+    Object? nearbyInStoreShop = freezed,
     Object? shopType = null,
     Object? shopTypeLabel = null,
     Object? isOpen = freezed,
@@ -358,6 +549,10 @@ class __$$_ShopModelCopyWithImpl<$Res>
       supportsInStoreShopping: freezed == supportsInStoreShopping
           ? _value.supportsInStoreShopping
           : supportsInStoreShopping // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      nearbyInStoreShop: freezed == nearbyInStoreShop
+          ? _value.nearbyInStoreShop
+          : nearbyInStoreShop // ignore: cast_nullable_to_non_nullable
               as bool?,
       shopType: null == shopType
           ? _value.shopType
@@ -460,6 +655,7 @@ class _$_ShopModel extends _ShopModel {
       @JsonKey(name: 'user_id') required this.userId,
       @JsonKey(name: 'has_branches') this.hasBranches,
       @JsonKey(name: 'supports_in_store_shopping') this.supportsInStoreShopping,
+      @JsonKey(name: 'nearby_in_store_shop') this.nearbyInStoreShop,
       @JsonKey(name: 'type') required this.shopType,
       @JsonKey(name: 'type_label') required this.shopTypeLabel,
       @JsonKey(name: 'is_open') this.isOpen,
@@ -503,6 +699,9 @@ class _$_ShopModel extends _ShopModel {
   @override
   @JsonKey(name: 'supports_in_store_shopping')
   final bool? supportsInStoreShopping;
+  @override
+  @JsonKey(name: 'nearby_in_store_shop')
+  final bool? nearbyInStoreShop;
   @override
   @JsonKey(name: 'type')
   final String shopType;
@@ -580,7 +779,7 @@ class _$_ShopModel extends _ShopModel {
 
   @override
   String toString() {
-    return 'ShopModel(id: $id, userId: $userId, hasBranches: $hasBranches, supportsInStoreShopping: $supportsInStoreShopping, shopType: $shopType, shopTypeLabel: $shopTypeLabel, isOpen: $isOpen, name: $name, sliders: $sliders, insuranceCompanies: $insuranceCompanies, title: $title, description: $description, logo: $logo, packageInvalidAt: $packageInvalidAt, address: $address, email: $email, phone: $phone, facebook: $facebook, google: $google, twitter: $twitter, instagram: $instagram, youtube: $youtube, rating: $rating, follow: $follow, pickup: $pickup, workingHours: $workingHours)';
+    return 'ShopModel(id: $id, userId: $userId, hasBranches: $hasBranches, supportsInStoreShopping: $supportsInStoreShopping, nearbyInStoreShop: $nearbyInStoreShop, shopType: $shopType, shopTypeLabel: $shopTypeLabel, isOpen: $isOpen, name: $name, sliders: $sliders, insuranceCompanies: $insuranceCompanies, title: $title, description: $description, logo: $logo, packageInvalidAt: $packageInvalidAt, address: $address, email: $email, phone: $phone, facebook: $facebook, google: $google, twitter: $twitter, instagram: $instagram, youtube: $youtube, rating: $rating, follow: $follow, pickup: $pickup, workingHours: $workingHours)';
   }
 
   @override
@@ -595,6 +794,8 @@ class _$_ShopModel extends _ShopModel {
             (identical(
                     other.supportsInStoreShopping, supportsInStoreShopping) ||
                 other.supportsInStoreShopping == supportsInStoreShopping) &&
+            (identical(other.nearbyInStoreShop, nearbyInStoreShop) ||
+                other.nearbyInStoreShop == nearbyInStoreShop) &&
             (identical(other.shopType, shopType) ||
                 other.shopType == shopType) &&
             (identical(other.shopTypeLabel, shopTypeLabel) ||
@@ -635,6 +836,7 @@ class _$_ShopModel extends _ShopModel {
         userId,
         hasBranches,
         supportsInStoreShopping,
+        nearbyInStoreShop,
         shopType,
         shopTypeLabel,
         isOpen,
@@ -680,6 +882,7 @@ abstract class _ShopModel extends ShopModel {
       @JsonKey(name: 'has_branches') final bool? hasBranches,
       @JsonKey(name: 'supports_in_store_shopping')
       final bool? supportsInStoreShopping,
+      @JsonKey(name: 'nearby_in_store_shop') final bool? nearbyInStoreShop,
       @JsonKey(name: 'type') required final String shopType,
       @JsonKey(name: 'type_label') required final String shopTypeLabel,
       @JsonKey(name: 'is_open') final bool? isOpen,
@@ -721,6 +924,9 @@ abstract class _ShopModel extends ShopModel {
   @override
   @JsonKey(name: 'supports_in_store_shopping')
   bool? get supportsInStoreShopping;
+  @override
+  @JsonKey(name: 'nearby_in_store_shop')
+  bool? get nearbyInStoreShop;
   @override
   @JsonKey(name: 'type')
   String get shopType;

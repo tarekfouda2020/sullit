@@ -46,7 +46,7 @@ class ProductOptionValueModel extends BaseApiModel<ProductOptionValue>
   const factory ProductOptionValueModel({
     required int id,
     required String name,
-    required String price,
+    required String? price,
     @JsonKey(name: 'is_default') required bool isDefault,
     @JsonKey(name: 'sort_order') required int sortOrder,
   }) = _ProductOptionValueModel;

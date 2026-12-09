@@ -6,11 +6,24 @@ part of 'shop_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+_$_ShopDataModel _$$_ShopDataModelFromJson(Map<String, dynamic> json) =>
+    _$_ShopDataModel(
+      shop: ShopModel.fromJson(json['shop'] as Map<String, dynamic>),
+      nearbyInStoreShop: json['nearby_in_store_shop'] as bool?,
+    );
+
+Map<String, dynamic> _$$_ShopDataModelToJson(_$_ShopDataModel instance) =>
+    <String, dynamic>{
+      'shop': instance.shop.toJson(),
+      'nearby_in_store_shop': instance.nearbyInStoreShop,
+    };
+
 _$_ShopModel _$$_ShopModelFromJson(Map<String, dynamic> json) => _$_ShopModel(
       id: (json['id'] as num).toInt(),
       userId: (json['user_id'] as num).toInt(),
       hasBranches: json['has_branches'] as bool?,
       supportsInStoreShopping: json['supports_in_store_shopping'] as bool?,
+      nearbyInStoreShop: json['nearby_in_store_shop'] as bool?,
       shopType: json['type'] as String,
       shopTypeLabel: json['type_label'] as String,
       isOpen: json['is_open'] as bool?,
@@ -49,6 +62,7 @@ Map<String, dynamic> _$$_ShopModelToJson(_$_ShopModel instance) =>
       'user_id': instance.userId,
       'has_branches': instance.hasBranches,
       'supports_in_store_shopping': instance.supportsInStoreShopping,
+      'nearby_in_store_shop': instance.nearbyInStoreShop,
       'type': instance.shopType,
       'type_label': instance.shopTypeLabel,
       'is_open': instance.isOpen,

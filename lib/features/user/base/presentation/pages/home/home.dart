@@ -25,7 +25,10 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     if (!controller.isCountryAvailable) {
-      return const CountryNotAvailableView();
+      return WillPopScope(
+          onWillPop: () async => controller.onBack(context),
+          child: const CountryNotAvailableView()
+      );
     }
     return WillPopScope(
       onWillPop: () async => controller.onBack(context),

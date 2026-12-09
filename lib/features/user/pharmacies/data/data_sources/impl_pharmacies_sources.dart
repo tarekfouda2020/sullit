@@ -52,18 +52,18 @@ class ImplPharmaciesSources extends PharmaciesSources {
   }
 
   @override
-  Future<Either<Failure, ShopModel>> getShopDetails(ShopIdParams param) async {
+  Future<Either<Failure, ShopDataModel>> getShopDetails(ShopIdParams param) async {
     final model = HttpRequestModel(
       url: ApiNames.shopDetails(param.shopId),
       requestMethod: RequestMethod.get,
       requestBody: param.toJson(),
       responseType: ResType.model,
-      responseKey: (data) => data['data']['shop'],
+      responseKey: (data) => data['data'],
       refresh: param.refresh,
       showLoader: false,
-      toJsonFunc: (json) => ShopModel.fromJson(json),
+      toJsonFunc: (json) => ShopDataModel.fromJson(json),
     );
-    return await GenericHttpImpl<ShopModel>()(model);
+    return await GenericHttpImpl<ShopDataModel>()(model);
   }
 
   @override

@@ -12,6 +12,54 @@ part 'shop_model.g.dart';
 
 @freezed
 @immutable
+class ShopDataModel extends BaseApiModel<Shop> with _$ShopDataModel {
+  const ShopDataModel._();
+
+  @JsonSerializable(explicitToJson: true)
+  const factory ShopDataModel({
+    required ShopModel shop,
+    @JsonKey(name: 'nearby_in_store_shop') bool? nearbyInStoreShop,
+  }) = _ShopDataModel;
+
+  factory ShopDataModel.fromJson(Map<String, dynamic> json) =>
+      _$ShopDataModelFromJson(json);
+
+  @override
+  Shop toDomainModel() {
+    return Shop(
+      id: shop.id,
+      isOpen: shop.isOpen,
+      userId: shop.userId,
+      name: shop.name,
+      logo: shop.logo,
+      rating: shop.rating,
+      description: shop.description,
+      title: shop.title,
+      address: shop.address,
+      packageInvalidAt: shop.packageInvalidAt,
+      email: shop.email,
+      phone: shop.phone,
+      facebook: shop.facebook,
+      google: shop.google,
+      instagram: shop.instagram,
+      twitter: shop.twitter,
+      youtube: shop.youtube,
+      follow: shop.follow,
+      sliders: shop.sliders,
+      shopType: shop.shopType,
+      supportsInStoreShopping: shop.supportsInStoreShopping ?? false,
+      hasBranches: shop.hasBranches,
+      insuranceCompanies:
+          shop.insuranceCompanies?.map((e) => e.toDomainModel()).toList(),
+      pickUp: shop.pickup?.toDomainModel(),
+      workingHours: shop.workingHours?.map((e) => e.toDomainModel()).toList(),
+      nearbyInStoreShop: nearbyInStoreShop ?? false,
+    );
+  }
+}
+
+@freezed
+@immutable
 class ShopModel extends BaseApiModel<Shop> with _$ShopModel {
   const ShopModel._();
 
@@ -21,6 +69,7 @@ class ShopModel extends BaseApiModel<Shop> with _$ShopModel {
     @JsonKey(name: 'user_id') required int userId,
     @JsonKey(name: 'has_branches')  bool? hasBranches,
     @JsonKey(name: 'supports_in_store_shopping')  bool? supportsInStoreShopping,
+    @JsonKey(name: 'nearby_in_store_shop')  bool? nearbyInStoreShop,
     @JsonKey(name: 'type') required String shopType,
     @JsonKey(name: 'type_label') required String shopTypeLabel,
     @JsonKey(name: 'is_open')  bool? isOpen,
@@ -79,6 +128,7 @@ class ShopModel extends BaseApiModel<Shop> with _$ShopModel {
           insuranceCompanies?.map((e) => e.toDomainModel()).toList(),
       pickUp: pickup?.toDomainModel(),
       workingHours: workingHours?.map((e) => e.toDomainModel()).toList(),
+      nearbyInStoreShop: nearbyInStoreShop ?? false,
     );
   }
 }

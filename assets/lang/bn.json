@@ -801,6 +801,7 @@
   "haveAPrescriptionGetStarted": "প্রেসক্রিপশন আছে? শুরু করুন",
   "uploadNow": "এখন আপলোড করুন",
   "areYouAtStore": "আপনি কি {store} স্টোরে আছেন?",
+  "mustBeInsideStoreForInStoreShopping": "ইন-স্টোর শপিং চালু করতে আপনাকে স্টোরের ভিতরে থাকতে হবে",
   "uploadPrescription": "প্রেসক্রিপশন আপলোড করুন",
   "uploadPrescriptionSubtitle": "চেকআউটের সময় প্রেসক্রিপশন আপলোড করুন",
   "healthInsurance": "স্বাস্থ্য বীমা",

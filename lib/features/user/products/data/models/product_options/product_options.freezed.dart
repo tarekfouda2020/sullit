@@ -305,7 +305,7 @@ ProductOptionValueModel _$ProductOptionValueModelFromJson(
 mixin _$ProductOptionValueModel {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  String get price => throw _privateConstructorUsedError;
+  String? get price => throw _privateConstructorUsedError;
   @JsonKey(name: 'is_default')
   bool get isDefault => throw _privateConstructorUsedError;
   @JsonKey(name: 'sort_order')
@@ -326,7 +326,7 @@ abstract class $ProductOptionValueModelCopyWith<$Res> {
   $Res call(
       {int id,
       String name,
-      String price,
+      String? price,
       @JsonKey(name: 'is_default') bool isDefault,
       @JsonKey(name: 'sort_order') int sortOrder});
 }
@@ -347,7 +347,7 @@ class _$ProductOptionValueModelCopyWithImpl<$Res,
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? price = null,
+    Object? price = freezed,
     Object? isDefault = null,
     Object? sortOrder = null,
   }) {
@@ -360,10 +360,10 @@ class _$ProductOptionValueModelCopyWithImpl<$Res,
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      price: null == price
+      price: freezed == price
           ? _value.price
           : price // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       isDefault: null == isDefault
           ? _value.isDefault
           : isDefault // ignore: cast_nullable_to_non_nullable
@@ -387,7 +387,7 @@ abstract class _$$_ProductOptionValueModelCopyWith<$Res>
   $Res call(
       {int id,
       String name,
-      String price,
+      String? price,
       @JsonKey(name: 'is_default') bool isDefault,
       @JsonKey(name: 'sort_order') int sortOrder});
 }
@@ -406,7 +406,7 @@ class __$$_ProductOptionValueModelCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? price = null,
+    Object? price = freezed,
     Object? isDefault = null,
     Object? sortOrder = null,
   }) {
@@ -419,10 +419,10 @@ class __$$_ProductOptionValueModelCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      price: null == price
+      price: freezed == price
           ? _value.price
           : price // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       isDefault: null == isDefault
           ? _value.isDefault
           : isDefault // ignore: cast_nullable_to_non_nullable
@@ -454,7 +454,7 @@ class _$_ProductOptionValueModel extends _ProductOptionValueModel {
   @override
   final String name;
   @override
-  final String price;
+  final String? price;
   @override
   @JsonKey(name: 'is_default')
   final bool isDefault;
@@ -506,7 +506,7 @@ abstract class _ProductOptionValueModel extends ProductOptionValueModel {
   const factory _ProductOptionValueModel(
           {required final int id,
           required final String name,
-          required final String price,
+          required final String? price,
           @JsonKey(name: 'is_default') required final bool isDefault,
           @JsonKey(name: 'sort_order') required final int sortOrder}) =
       _$_ProductOptionValueModel;
@@ -520,7 +520,7 @@ abstract class _ProductOptionValueModel extends ProductOptionValueModel {
   @override
   String get name;
   @override
-  String get price;
+  String? get price;
   @override
   @JsonKey(name: 'is_default')
   bool get isDefault;

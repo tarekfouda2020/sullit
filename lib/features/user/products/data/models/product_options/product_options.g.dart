@@ -36,7 +36,7 @@ _$_ProductOptionValueModel _$$_ProductOptionValueModelFromJson(
     _$_ProductOptionValueModel(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
-      price: json['price'] as String,
+      price: json['price'] as String?,
       isDefault: json['is_default'] as bool,
       sortOrder: (json['sort_order'] as num).toInt(),
     );

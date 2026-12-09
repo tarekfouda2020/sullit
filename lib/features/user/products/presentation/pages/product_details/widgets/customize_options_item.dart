@@ -52,8 +52,9 @@ class CustomizeOptionsItem extends StatelessWidget {
                 ),
               ),
             ),
+            if(valueModel.price!=null)
             Text(
-              valueModel.price,
+              valueModel.price!,
               style: AppTextStyle.s16_w400(
                 color: context.colors.black,
               ),

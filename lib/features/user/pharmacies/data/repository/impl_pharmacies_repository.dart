@@ -54,7 +54,7 @@ class ImplPharmaciesRepository extends PharmaciesRepository with ModelToDomain {
   @override
   Future<Either<Failure, Shop>> getShopDetails(ShopIdParams param) async {
     final result = await dataSources.getShopDetails(param);
-    return toDomainResult<Shop,ShopModel>(result);
+    return toDomainResult<Shop,ShopDataModel>(result);
   }
 
   @override

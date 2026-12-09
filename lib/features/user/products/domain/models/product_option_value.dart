@@ -3,7 +3,7 @@ import '../../../../../core/models/domain_model/base_domain_model.dart';
 class ProductOptionValue extends BaseDomainModel {
   final int id;
   final String name;
-  final String price;
+  final String? price;
   final bool isDefault;
   final int sortOrder;
   bool isSelected;
@@ -32,7 +32,7 @@ class ProductOptionValue extends BaseDomainModel {
     return {
       'id': id,
       'name': name,
-      'price': price,
+     'price': price,
       'is_default': isDefault,
       'sort_order': sortOrder,
       'is_selected': isSelected,

@@ -32,6 +32,7 @@ class Shop extends BaseDomainModel {
   bool isSelect = false;
   bool isSelected = false;
   bool supportsInStoreShopping = false;
+  bool nearbyInStoreShop = false;
 
   bool? isOpen;
   List<WorkingHours>? workingHours;
@@ -65,6 +66,7 @@ class Shop extends BaseDomainModel {
     required this.rating,
     required this.follow,
      this.supportsInStoreShopping = false,
+     this.nearbyInStoreShop = false,
   });
 
   factory Shop.fromJson(Map<String, dynamic> json) {
