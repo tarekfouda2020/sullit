@@ -20,8 +20,7 @@ class BuildProducts extends StatelessWidget {
             afterAddToCart: () => detailsController.getCartItems(),
             onPressDelete: () => detailsController.getCartItems(),
             onRefresh: () async {
-              detailsController
-                  .getPopularProducts(detailsController.currentPageKey);
+             await detailsController.refreshProductsListAfterRouteToProductDetails();
               detailsController.getCartItems();
             },
           );

@@ -7,4 +7,6 @@ class PusherChannelsNames {
 
   String priceComparison(int comparisonId) => 'private-price-comparison.$comparisonId';
 
+  String orderTracking(int orderId) => 'order-tracking.$orderId';
+
 }

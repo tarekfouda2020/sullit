@@ -35,7 +35,7 @@ class _ImageZoomState extends State<ImageZoom> {
         child: PhotoView(
           loadingBuilder: (context, event) => Center(
             child: CircularProgressIndicator.adaptive(
-              backgroundColor: context.colors.primary,
+              valueColor: AlwaysStoppedAnimation(context.colors.primary),
             ),
           ),
           backgroundDecoration: const BoxDecoration(color: Colors.black87),

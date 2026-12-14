@@ -1,4 +1,5 @@
 import 'package:flutter_tdd/core/models/api_model/base_api_model.dart';
+import 'package:flutter_tdd/features/user/purchasing/data/models/tracking_location_model/tracking_location_model.dart';
 import 'package:flutter_tdd/features/user/purchasing/domain/models/order_status_model.dart';
 import 'package:flutter_tdd/features/user/purchasing/domain/models/track_order_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -18,6 +19,7 @@ class TrackOrder extends BaseApiModel<TrackOrderModel> with _$TrackOrder {
     @JsonKey(name: "is_completed") required bool isCompleted,
     @JsonKey(name: "order_type") required String orderType,
     required List<OrderStatus> tracking,
+    @JsonKey(name: "tracking_location") TrackingLocationModel? trackingLocation,
   }) = _TrackOrder;
 
   factory TrackOrder.fromJson(Map<String, dynamic> json) =>
@@ -31,6 +33,7 @@ class TrackOrder extends BaseApiModel<TrackOrderModel> with _$TrackOrder {
       isCompleted: isCompleted,
       orderType: orderType,
       tracking: tracking.map((e) => e.toDomainModel()).toList(),
+      trackingLocation: trackingLocation?.toDomainModel(),
     );
   }
 }

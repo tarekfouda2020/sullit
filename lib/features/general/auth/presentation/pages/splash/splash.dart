@@ -20,6 +20,7 @@ class _SplashState extends State<Splash> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     precacheImage(const AssetImage(Res.logo), context);
+    precacheImage(const AssetImage(Res.splashBackground), context);
     // precacheImage(const AssetImage(Res.ramadanSplashGif), context);
     // precacheImage(const AssetImage(Res.ramadanSplashImage), context);
     precacheImage(const AssetImage(Res.logoIcon), context);
@@ -40,8 +41,10 @@ class _SplashState extends State<Splash> {
             width: MediaQuery.sizeOf(context).width,
             alignment: Alignment.center,
             decoration: const BoxDecoration(
-              image: DecorationImage(image: AssetImage(
-                Res.splashBackground
+              image: DecorationImage(
+                fit: BoxFit.cover,
+                  image: AssetImage(
+                Res.splashBackground,
               )),
             ),
             child: Center(

@@ -17,7 +17,6 @@ class SellerProductsController {
       GenericBloc<ShopCategory?>(null);
   final GenericBloc<Shop?> shopCubit = GenericBloc<Shop?>(null);
 
-  final GenericBloc<String> priceCubit = GenericBloc<String>("0.0");
 
   int pageSize = 12;
   bool isFilterAppliedBefore = false;
@@ -128,7 +127,7 @@ class SellerProductsController {
     updateRangeValue(result);
     final List<ProductCard> data =
         result?.sectionProductModel.products ?? <ProductCard>[];
-    final isLastPage = (data.length) < pageSize;
+    var isLastPage = (data.length) < pageSize;
     if (page == 1) {
       pagingController.itemList = [];
     }
@@ -138,9 +137,6 @@ class SellerProductsController {
       final nextPageKey = page + 1;
       pagingController.appendPage(data, nextPageKey);
     }
-    final nextPageKey = page + 1;
-    var newPrice = 50 - (nextPageKey + 5);
-    priceCubit.onUpdateData(newPrice.toString());
   }
 
   void updateRangeValue(SellerProductDomainModel? data) {
@@ -270,7 +266,6 @@ class SellerProductsController {
     productSearchCtr.clear();
     showClearIcon.onUpdateData(false);
     pagingController.refresh();
-    getProducts(1);
   }
 
   void whileWriting(BuildContext context, String value) {
@@ -292,7 +287,6 @@ class SellerProductsController {
       FocusScope.of(context).unfocus();
     }
     pagingController.refresh();
-    getProducts(1);
   }
 
   void whileSearch(String value) {
@@ -344,7 +338,6 @@ class SellerProductsController {
       categoryCubit.onUpdateData(model);
     }
     pagingController.refresh();
-    getProducts(1);
   }
 
   Future<void> onPressViewCart(BuildContext context, bool fromCart) async{

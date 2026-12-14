@@ -15,6 +15,10 @@ _$_TrackOrder _$$_TrackOrderFromJson(Map<String, dynamic> json) =>
       tracking: (json['tracking'] as List<dynamic>)
           .map((e) => OrderStatus.fromJson(e as Map<String, dynamic>))
           .toList(),
+      trackingLocation: json['tracking_location'] == null
+          ? null
+          : TrackingLocationModel.fromJson(
+              json['tracking_location'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$_TrackOrderToJson(_$_TrackOrder instance) =>
@@ -24,6 +28,7 @@ Map<String, dynamic> _$$_TrackOrderToJson(_$_TrackOrder instance) =>
       'is_completed': instance.isCompleted,
       'order_type': instance.orderType,
       'tracking': instance.tracking.map((e) => e.toJson()).toList(),
+      'tracking_location': instance.trackingLocation?.toJson(),
     };
 
 _$_OrderStatus _$$_OrderStatusFromJson(Map<String, dynamic> json) =>

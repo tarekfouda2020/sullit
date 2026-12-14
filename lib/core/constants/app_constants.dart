@@ -35,7 +35,7 @@ class AppConstants {
   final int debounceTimeInBackGround = 300;
 
   /// Time in milliseconds
-  final int debounceTimeSearch = 500;
+  final int debounceTimeSearch = 700;
 
   final int paginationLimit = 10;
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:developer';
+import 'dart:math' hide log;
 
 import 'package:dart_pusher_channels/dart_pusher_channels.dart';
 import 'package:flutter_tdd/core/helpers/di.dart';
@@ -27,10 +28,17 @@ class PusherService {
   PusherEventHandler? _onEvent;
 
   bool _connected = false;
+  bool _isDisconnecting = false;
+
+  static const int _maxRetryAttempts = 5;
+  final Random _random = Random();
+  int _retryCount = 0;
 
   Future<void> subscribeToPusher({required String channelName, required PusherEventHandler onEvent}) async {
     log('Pusher subscribe requested: $channelName');
 
+    _isDisconnecting = false;
+    _retryCount = 0;
     _onEvent = onEvent;
 
     if (_subscribedChannel == channelName) {
@@ -71,6 +79,7 @@ class PusherService {
     _connectionSubscription ??= client.onConnectionEstablished.listen(
           (_) {
         _connected = true;
+        _retryCount = 0;
 
         log('Pusher connection established');
         log('Pusher subscribing to: $_subscribedChannel');
@@ -89,11 +98,15 @@ class PusherService {
 
     await client.connect();
 
-    log('Pusher connect completed: $channelName');
+    if(_connected){
+      log('Pusher connect completed: $channelName');
+    }
   }
 
   Future<void> disconnectPusher() async {
     log('Pusher disconnect requested');
+
+    _isDisconnecting = true;
 
     await _unsubscribeFromCurrentChannel();
 
@@ -125,7 +138,30 @@ class PusherService {
 
         log('Pusher connection error: $exception');
 
-        refresh();
+        if (_isDisconnecting) {
+          log('Pusher disconnect in progress — not reconnecting');
+          return;
+        }
+
+        if (_retryCount >= _maxRetryAttempts) {
+          log('Pusher max retry attempts ($_maxRetryAttempts) reached — giving up');
+          /// The package has a second, independent reconnect trigger
+          /// (onDone -> _shouldReconnectOnDone -> _reconnect()) that never
+          /// goes through this handler, so refusing to call `refresh()`
+          /// alone doesn't stop it. It only checks the client's own
+          /// lifecycle state, so force a real disconnect here to flip that
+          /// state and make it bail out too.
+          unawaited(disconnectPusher());
+          return;
+        }
+
+        _retryCount++;
+        final delayMs = 500 + _random.nextInt(2000);
+        log('Pusher retrying ($_retryCount/$_maxRetryAttempts) in ${delayMs}ms');
+        Future.delayed(Duration(milliseconds: delayMs), () {
+          if (_isDisconnecting) return;
+          refresh();
+        });
       },
     );
 

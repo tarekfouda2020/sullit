@@ -124,11 +124,11 @@ class GlobalNotification {
     if (message == null) return;
     if (message.notification == null) return;
     final android = AndroidNotificationDetails(
-      "${DateTime.now()}",
+      "default_channel",
       "Default",
       priority: Priority.high,
       importance: Importance.max,
-      shortcutId: DateTime.now().toIso8601String(),
+      channelShowBadge: true,
     );
     const ios = DarwinNotificationDetails();
     final platform = NotificationDetails(android: android, iOS: ios);

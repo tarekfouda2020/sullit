@@ -7,6 +7,7 @@ import 'package:flutter_tdd/core/http/generic_http/generic_http.dart';
 import 'package:flutter_tdd/core/http/models/http_request_model.dart';
 import 'package:flutter_tdd/features/user/base/data/data_sources/base_data_sources.dart';
 import 'package:flutter_tdd/features/user/base/data/models/lang_model/lang_model.dart';
+import 'package:flutter_tdd/features/user/base/domain/entities/logout_params.dart';
 import 'package:flutter_tdd/features/user/products/data/models/shop_model/shop_model.dart';
 import 'package:injectable/injectable.dart';
 import 'package:flutter_tdd/features/user/base/data/models/country_model/country_model.dart';
@@ -14,12 +15,13 @@ import 'package:flutter_tdd/features/user/base/data/models/country_model/country
 @Injectable(as: BaseDataSources)
 class ImplBaseDataSources extends BaseDataSources {
   @override
-  Future<Either<Failure, bool>> logOut() async {
+  Future<Either<Failure, bool>> logOut(LogoutParams params) async {
     HttpRequestModel model = HttpRequestModel(
       url: ApiNames.logout,
       requestMethod: RequestMethod.post,
       responseType: ResType.type,
       showLoader: true,
+      requestBody: params.toJson(),
       responseKey: (data) => data["key"] == 'success',
       errorFunc: (data) => data["msg"],
     );

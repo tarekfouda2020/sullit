@@ -20,6 +20,12 @@ class _TrackOrderState extends State<TrackOrder> {
   }
 
   @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.colors.customBackground,
@@ -38,6 +44,7 @@ class _TrackOrderState extends State<TrackOrder> {
                     model: state.data!,
                   ),
                   Gaps.vGap17,
+                  TrackOrderDriverMapWidget(controller: controller),
                   Column(
                     children:
                         List.generate(state.data!.tracking.length, (index) {
@@ -48,31 +55,6 @@ class _TrackOrderState extends State<TrackOrder> {
                       );
                     }),
                   )
-                  // Stack(
-                  //   children: [
-                  //     Column(
-                  //       children:
-                  //         List.generate(
-                  //             inActiveItemsListLength(state.data!),
-                  //                 (index) {
-                  //               return TrackStatusWidget(
-                  //                 isActive: false,
-                  //                 isLast: index == inActiveItemsListLength(state.data!)-1,
-                  //               );
-                  //             }),
-                  //     ),
-                  //     Column(
-                  //       children: List.generate(state.data!.tracking.length, (index) {
-                  //         return TrackOrderItemWidget(
-                  //           statusModel: state.data!.tracking[index],
-                  //           trackModel: state.data!,
-                  //           isLast: index == inActiveItemsListLength(state.data!)-1,
-                  //         );
-                  //       }),
-                  //     )
-                  //
-                  //   ],
-                  // )
                 ],
               ),
             );

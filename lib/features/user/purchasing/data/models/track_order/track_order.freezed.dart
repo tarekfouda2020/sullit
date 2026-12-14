@@ -27,6 +27,9 @@ mixin _$TrackOrder {
   @JsonKey(name: "order_type")
   String get orderType => throw _privateConstructorUsedError;
   List<OrderStatus> get tracking => throw _privateConstructorUsedError;
+  @JsonKey(name: "tracking_location")
+  TrackingLocationModel? get trackingLocation =>
+      throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -45,7 +48,11 @@ abstract class $TrackOrderCopyWith<$Res> {
       String code,
       @JsonKey(name: "is_completed") bool isCompleted,
       @JsonKey(name: "order_type") String orderType,
-      List<OrderStatus> tracking});
+      List<OrderStatus> tracking,
+      @JsonKey(name: "tracking_location")
+      TrackingLocationModel? trackingLocation});
+
+  $TrackingLocationModelCopyWith<$Res>? get trackingLocation;
 }
 
 /// @nodoc
@@ -66,6 +73,7 @@ class _$TrackOrderCopyWithImpl<$Res, $Val extends TrackOrder>
     Object? isCompleted = null,
     Object? orderType = null,
     Object? tracking = null,
+    Object? trackingLocation = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -88,7 +96,24 @@ class _$TrackOrderCopyWithImpl<$Res, $Val extends TrackOrder>
           ? _value.tracking
           : tracking // ignore: cast_nullable_to_non_nullable
               as List<OrderStatus>,
+      trackingLocation: freezed == trackingLocation
+          ? _value.trackingLocation
+          : trackingLocation // ignore: cast_nullable_to_non_nullable
+              as TrackingLocationModel?,
     ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $TrackingLocationModelCopyWith<$Res>? get trackingLocation {
+    if (_value.trackingLocation == null) {
+      return null;
+    }
+
+    return $TrackingLocationModelCopyWith<$Res>(_value.trackingLocation!,
+        (value) {
+      return _then(_value.copyWith(trackingLocation: value) as $Val);
+    });
   }
 }
 
@@ -105,7 +130,12 @@ abstract class _$$_TrackOrderCopyWith<$Res>
       String code,
       @JsonKey(name: "is_completed") bool isCompleted,
       @JsonKey(name: "order_type") String orderType,
-      List<OrderStatus> tracking});
+      List<OrderStatus> tracking,
+      @JsonKey(name: "tracking_location")
+      TrackingLocationModel? trackingLocation});
+
+  @override
+  $TrackingLocationModelCopyWith<$Res>? get trackingLocation;
 }
 
 /// @nodoc
@@ -124,6 +154,7 @@ class __$$_TrackOrderCopyWithImpl<$Res>
     Object? isCompleted = null,
     Object? orderType = null,
     Object? tracking = null,
+    Object? trackingLocation = freezed,
   }) {
     return _then(_$_TrackOrder(
       id: null == id
@@ -146,6 +177,10 @@ class __$$_TrackOrderCopyWithImpl<$Res>
           ? _value._tracking
           : tracking // ignore: cast_nullable_to_non_nullable
               as List<OrderStatus>,
+      trackingLocation: freezed == trackingLocation
+          ? _value.trackingLocation
+          : trackingLocation // ignore: cast_nullable_to_non_nullable
+              as TrackingLocationModel?,
     ));
   }
 }
@@ -159,7 +194,8 @@ class _$_TrackOrder extends _TrackOrder {
       required this.code,
       @JsonKey(name: "is_completed") required this.isCompleted,
       @JsonKey(name: "order_type") required this.orderType,
-      required final List<OrderStatus> tracking})
+      required final List<OrderStatus> tracking,
+      @JsonKey(name: "tracking_location") this.trackingLocation})
       : _tracking = tracking,
         super._();
 
@@ -185,8 +221,12 @@ class _$_TrackOrder extends _TrackOrder {
   }
 
   @override
+  @JsonKey(name: "tracking_location")
+  final TrackingLocationModel? trackingLocation;
+
+  @override
   String toString() {
-    return 'TrackOrder(id: $id, code: $code, isCompleted: $isCompleted, orderType: $orderType, tracking: $tracking)';
+    return 'TrackOrder(id: $id, code: $code, isCompleted: $isCompleted, orderType: $orderType, tracking: $tracking, trackingLocation: $trackingLocation)';
   }
 
   @override
@@ -200,13 +240,15 @@ class _$_TrackOrder extends _TrackOrder {
                 other.isCompleted == isCompleted) &&
             (identical(other.orderType, orderType) ||
                 other.orderType == orderType) &&
-            const DeepCollectionEquality().equals(other._tracking, _tracking));
+            const DeepCollectionEquality().equals(other._tracking, _tracking) &&
+            (identical(other.trackingLocation, trackingLocation) ||
+                other.trackingLocation == trackingLocation));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(runtimeType, id, code, isCompleted, orderType,
-      const DeepCollectionEquality().hash(_tracking));
+      const DeepCollectionEquality().hash(_tracking), trackingLocation);
 
   @JsonKey(ignore: true)
   @override
@@ -228,7 +270,9 @@ abstract class _TrackOrder extends TrackOrder {
       required final String code,
       @JsonKey(name: "is_completed") required final bool isCompleted,
       @JsonKey(name: "order_type") required final String orderType,
-      required final List<OrderStatus> tracking}) = _$_TrackOrder;
+      required final List<OrderStatus> tracking,
+      @JsonKey(name: "tracking_location")
+      final TrackingLocationModel? trackingLocation}) = _$_TrackOrder;
   _TrackOrder._() : super._();
 
   factory _TrackOrder.fromJson(Map<String, dynamic> json) =
@@ -246,6 +290,9 @@ abstract class _TrackOrder extends TrackOrder {
   String get orderType;
   @override
   List<OrderStatus> get tracking;
+  @override
+  @JsonKey(name: "tracking_location")
+  TrackingLocationModel? get trackingLocation;
   @override
   @JsonKey(ignore: true)
   _$$_TrackOrderCopyWith<_$_TrackOrder> get copyWith =>

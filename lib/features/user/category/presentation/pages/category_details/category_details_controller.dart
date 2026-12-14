@@ -885,4 +885,19 @@ class CategoryDetailsController implements CartSheetController {
   BrandsParams _brandsParams(int paginate, bool refresh, int page) {
     return BrandsParams(paginate: paginate, refresh: refresh, page: page);
   }
+
+
+  Future<void> refreshProductsListAfterRouteToProductDetails() async {
+    var params = productsParams(currentPageKey, true);
+    var data = await GetCategoryProducts().call(params);
+    var items = pagingController.itemList ?? [];
+    var removeCount = pageSize < items.length ? pageSize : items.length;
+    var keptItems = items.sublist(0, items.length - removeCount);
+    var isLastPage = data.length < pageSize;
+    pagingController.value = PagingState(
+      itemList: [...keptItems, ...data],
+      nextPageKey: isLastPage ? null : currentPageKey + 1,
+    );
+  }
+
 }
